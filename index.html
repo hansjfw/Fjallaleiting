@@ -154,8 +154,8 @@
 
     #map {
       width: 100%;
-      height: 56vh;
-      min-height: 360px;
+      height: 58vh;
+      min-height: 380px;
       background: #162032;
     }
 
@@ -280,6 +280,7 @@
         <option value="62.0625,-7.0011,13">Skælingsfjall</option>
       </select>
     </div>
+    <div>Kort: <strong id="mapLayerLabel">Myndakort</strong></div>
     <div>GPS: <strong id="gpsReadout">62.0448°N, 7.1935°W</strong></div>
     <div>Lið: <strong id="teamCountReadout">0</strong> · Sporpunkt: <strong id="pointCountReadout">0</strong></div>
   </div>
@@ -288,6 +289,7 @@
     <div class="map-card">
       <div id="map"></div>
       <div class="controls-bar">
+        <button id="switchMapBtn" class="btn-blue">Skift kortlag</button>
         <button id="myPosBtn" class="btn-amber">Eg eri á staðnum</button>
         <button id="liveGpsBtn" class="btn-green">Livandi GPS: FRÁ</button>
         <button id="simStepBtn" class="btn-blue">Nýtt GPS-punkt</button>
@@ -337,10 +339,60 @@
     };
 
     const map = L.map("map").setView([62.0448, -7.1935], 12);
-    L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", {
-      attribution: "Leaflet | Esri",
-      maxZoom: 18
+
+    const esriImagery = L.tileLayer(
+      "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
+      { attribution: "Leaflet | Esri", maxZoom: 18 }
+    );
+
+    const osmStandard = L.tileLayer(
+      "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+      { attribution: "&copy; OpenStreetMap", maxZoom: 19 }
+    );
+
+    const topoMap = L.tileLayer(
+      "https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png",
+      { attribution: "&copy; OpenTopoMap", maxZoom: 17 }
+    );
+
+    const baseLayers = [
+      { name: "Myndakort", layer: esriImagery },
+      { name: "OpenStreetMap", layer: osmStandard },
+      { name: "Fjallakort", layer: topoMap }
+    ];
+
+    let activeLayerIndex = 0;
+    baseLayers[0].layer.addTo(map);
+
+    L.control.layers({
+      "Myndakort (Esri)": esriImagery,
+      "OpenStreetMap": osmStandard,
+      "Fjallakort (Topo)": topoMap
     }).addTo(map);
+
+    function applyBaseLayer(idx) {
+      activeLayerIndex = ((idx % baseLayers.length) + baseLayers.length) % baseLayers.length;
+      baseLayers.forEach((b, i) => {
+        if (i === activeLayerIndex) {
+          if (!map.hasLayer(b.layer)) b.layer.addTo(map);
+        } else if (map.hasLayer(b.layer)) {
+          map.removeLayer(b.layer);
+        }
+      });
+      document.getElementById("mapLayerLabel").textContent = baseLayers[activeLayerIndex].name;
+      setTimeout(() => map.invalidateSize(), 100);
+    }
+
+    map.on("baselayerchange", (e) => {
+      const found = baseLayers.findIndex(b => b.layer === e.layer);
+      if (found !== -1) {
+        activeLayerIndex = found;
+        document.getElementById("mapLayerLabel").textContent = baseLayers[found].name;
+      }
+    });
+
+    setTimeout(() => map.invalidateSize(), 250);
+    window.addEventListener("resize", () => map.invalidateSize());
 
     let roomCode = (new URLSearchParams(location.search).get("room") || "VAGAR-1").toUpperCase();
     document.getElementById("roomCodeInput").value = roomCode;
@@ -550,6 +602,10 @@
       }[m]));
     }
 
+    document.getElementById("switchMapBtn").addEventListener("click", () => {
+      applyBaseLayer(activeLayerIndex + 1);
+    });
+
     map.on("click", (e) => {
       if (!selectedTeamId && state.teams[0]) selectedTeamId = state.teams[0].id;
       if (selectedTeamId) {
@@ -643,21 +699,11 @@
       const trkSegs = state.teams.map((t) => {
         const pts = (t.trail || [])
           .map(p => `      <trkpt lat="${p.lat}" lon="${p.lng}"><time>${new Date(p.t || Date.now()).toISOString()}</time></trkpt>`)
-          .join("
-");
-        return `  <trk>
-    <name>${escapeHtml(t.name)}</name>
-    <trkseg>
-${pts}
-    </trkseg>
-  </trk>`;
-      }).join("
-");
+          .join("\n");
+        return `  <trk>\n    <name>${escapeHtml(t.name)}</name>\n    <trkseg>\n${pts}\n    </trkseg>\n  </trk>`;
+      }).join("\n");
 
-      const gpx = `<?xml version="1.0" encoding="UTF-8"?>
-<gpx version="1.1" creator="Fjallaleiting">
-${trkSegs}
-</gpx>`;
+      const gpx = `<?xml version="1.0" encoding="UTF-8"?>\n<gpx version="1.1" creator="Fjallaleiting">\n${trkSegs}\n</gpx>`;
       const blob = new Blob([gpx], { type: "application/gpx+xml" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
