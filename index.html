@@ -295,6 +295,7 @@
         <button id="simStepBtn" class="btn-blue">Nýtt GPS-punkt</button>
         <button id="simToggleBtn">Simulera gongu</button>
         <button id="toggleTrailsBtn">Fjal / Vís spor</button>
+        <button id="clearTrailsBtn" class="btn-red">Strika spor</button>
         <button id="exportGpxBtn">Flyt út GPX</button>
       </div>
     </div>
@@ -397,8 +398,8 @@
     let roomCode = (new URLSearchParams(location.search).get("room") || "VAGAR-1").toUpperCase();
     document.getElementById("roomCodeInput").value = roomCode;
 
-    let state = {
-      teams: [
+    function createDefaultTeams() {
+      return [
         {
           id: "lid-1",
           name: "Lið 1 — Ryggurin",
@@ -413,7 +414,11 @@
           color: "#f97316",
           trail: []
         }
-      ]
+      ];
+    }
+
+    let state = {
+      teams: createDefaultTeams()
     };
 
     let selectedTeamId = "lid-1";
@@ -423,6 +428,7 @@
     let db = null;
     let auth = null;
     let unsubscribeDoc = null;
+    let fsDeleteDoc = null;
 
     const layersByTeam = new Map();
 
@@ -442,14 +448,15 @@
       try {
         const { initializeApp } = await import("https://www.gstatic.com/firebasejs/11.1.0/firebase-app.js");
         const { getAuth, signInAnonymously } = await import("https://www.gstatic.com/firebasejs/11.1.0/firebase-auth.js");
-        const { getFirestore, doc, setDoc, onSnapshot } = await import("https://www.gstatic.com/firebasejs/11.1.0/firebase-firestore.js");
+        const { getFirestore, doc, setDoc, deleteDoc, onSnapshot } = await import("https://www.gstatic.com/firebasejs/11.1.0/firebase-firestore.js");
 
         const app = initializeApp(FIREBASE_CONFIG);
         auth = getAuth(app);
         db = getFirestore(app);
         await signInAnonymously(auth);
 
-        window._fs = { doc, setDoc, onSnapshot };
+        window._fs = { doc, setDoc, deleteDoc, onSnapshot };
+        fsDeleteDoc = deleteDoc;
         const pill = document.getElementById("connStatus");
         pill.textContent = "Livandi Firestore";
         pill.classList.add("live");
@@ -477,12 +484,16 @@
       });
     }
 
-    async function persistState() {
+    async function persistState(overwriteDoc = false) {
       renderAll();
       if (db && window._fs) {
         try {
           const ref = window._fs.doc(db, "searches", roomCode);
-          await window._fs.setDoc(ref, { teams: state.teams, updatedAt: Date.now() }, { merge: true });
+          if (overwriteDoc) {
+            await window._fs.setDoc(ref, { teams: state.teams, updatedAt: Date.now() });
+          } else {
+            await window._fs.setDoc(ref, { teams: state.teams, updatedAt: Date.now() }, { merge: true });
+          }
         } catch (err) {
           console.error("Kundi ikki goyma í Firestore:", err);
         }
@@ -551,6 +562,10 @@
         const p = activeTeam.trail[activeTeam.trail.length - 1];
         document.getElementById("gpsReadout").textContent =
           p.lat.toFixed(4) + "°N, " + Math.abs(p.lng).toFixed(4) + "°W";
+      } else {
+        const c = map.getCenter();
+        document.getElementById("gpsReadout").textContent =
+          c.lat.toFixed(4) + "°N, " + Math.abs(c.lng).toFixed(4) + "°W";
       }
     }
 
@@ -613,7 +628,7 @@
       }
 
       team.trail.push({ lat, lng, t: now });
-      persistState();
+      persistState(false);
       return true;
     }
 
@@ -657,7 +672,7 @@
       state.teams.push(newTeam);
       selectedTeamId = newTeam.id;
       nameInput.value = "";
-      persistState();
+      persistState(false);
     });
 
     document.getElementById("myPosBtn").addEventListener("click", () => {
@@ -724,15 +739,43 @@
       renderMap();
     });
 
+    document.getElementById("clearTrailsBtn").addEventListener("click", async () => {
+      if (!confirm("Strika øll spor og lið í kotuni " + roomCode + "?")) return;
+
+      if (simTimer) {
+        clearInterval(simTimer);
+        simTimer = null;
+        document.getElementById("simToggleBtn").textContent = "Simulera gongu";
+      }
+
+      state.teams = createDefaultTeams();
+      selectedTeamId = state.teams[0].id;
+      renderAll();
+
+      if (db && window._fs) {
+        try {
+          const ref = window._fs.doc(db, "searches", roomCode);
+          if (fsDeleteDoc) {
+            await fsDeleteDoc(ref);
+          }
+          await window._fs.setDoc(ref, { teams: state.teams, updatedAt: Date.now() });
+        } catch (err) {
+          console.error("Kundi ikki strika spor í Firestore:", err);
+          alert("Kundi ikki strika í Firestore — kanna loyvi/reglur.");
+        }
+      }
+    });
+
     document.getElementById("exportGpxBtn").addEventListener("click", () => {
+      const NL = String.fromCharCode(10);
       const trkSegs = state.teams.map((t) => {
         const pts = (t.trail || [])
           .map(p => '      <trkpt lat="' + p.lat + '" lon="' + p.lng + '"><time>' + new Date(p.t || Date.now()).toISOString() + '</time></trkpt>')
-          .join("\n");
-        return '  <trk>\n    <name>' + escapeHtml(t.name) + '</name>\n    <trkseg>\n' + pts + '\n    </trkseg>\n  </trk>';
-      }).join("\n");
+          .join(NL);
+        return '  <trk>' + NL + '    <name>' + escapeHtml(t.name) + '</name>' + NL + '    <trkseg>' + NL + pts + NL + '    </trkseg>' + NL + '  </trk>';
+      }).join(NL);
 
-      const gpx = '<?xml version="1.0" encoding="UTF-8"?>\n<gpx version="1.1" creator="Fjallaleiting">\n' + trkSegs + '\n</gpx>';
+      const gpx = '<?xml version="1.0" encoding="UTF-8"?>' + NL + '<gpx version="1.1" creator="Fjallaleiting">' + NL + trkSegs + NL + '</gpx>';
       const blob = new Blob([gpx], { type: "application/gpx+xml" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
@@ -756,7 +799,7 @@
       document.getElementById("roomCodeInput").value = code;
       document.getElementById("modeLabel").textContent = "Livandi leiting · Kota: " + roomCode;
       subscribeToRoom(roomCode);
-      persistState();
+      persistState(true);
     });
 
     document.getElementById("copyLinkBtn").addEventListener("click", async () => {
