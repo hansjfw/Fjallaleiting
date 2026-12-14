@@ -397,18 +397,17 @@
     let roomCode = (new URLSearchParams(location.search).get("room") || "VAGAR-1").toUpperCase();
     document.getElementById("roomCodeInput").value = roomCode;
 
-    // Byrjar uttan gomul royndarspor, so eingin strika verður teknað frá øðrum øki
     let state = {
       teams: [
         {
-          id: "lið-1",
+          id: "lid-1",
           name: "Lið 1 — Ryggurin",
           role: "Leitari",
           color: "#38bdf8",
           trail: []
         },
         {
-          id: "lið-2",
+          id: "lid-2",
           name: "Lið 2 — Dalurin",
           role: "Hundalið",
           color: "#f97316",
@@ -417,7 +416,7 @@
       ]
     };
 
-    let selectedTeamId = "lið-1";
+    let selectedTeamId = "lid-1";
     let showTrails = true;
     let simTimer = null;
     let watchId = null;
@@ -427,7 +426,6 @@
 
     const layersByTeam = new Map();
 
-    // Frástøða í metrum millum tvey GPS-punkt (Haversine)
     function distanceMeters(lat1, lon1, lat2, lon2) {
       const R = 6371000;
       const toRad = (deg) => (deg * Math.PI) / 180;
@@ -455,7 +453,7 @@
         const pill = document.getElementById("connStatus");
         pill.textContent = "Livandi Firestore";
         pill.classList.add("live");
-        document.getElementById("modeLabel").textContent = `Livandi leiting · Kota: ${roomCode}`;
+        document.getElementById("modeLabel").textContent = "Livandi leiting · Kota: " + roomCode;
         subscribeToRoom(roomCode);
       } catch (err) {
         console.error("Firestore feilur:", err);
@@ -534,7 +532,7 @@
           fillColor: team.color,
           fillOpacity: 1
         })
-          .bindPopup(`<strong>${escapeHtml(team.name)}</strong><br>${escapeHtml(team.role)}<br>${latest.lat.toFixed(4)}°N, ${Math.abs(latest.lng).toFixed(4)}°W`)
+          .bindPopup("<strong>" + escapeHtml(team.name) + "</strong><br>" + escapeHtml(team.role) + "<br>" + latest.lat.toFixed(4) + "°N, " + Math.abs(latest.lng).toFixed(4) + "°W")
           .addTo(map);
 
         marker.on("click", () => {
@@ -552,7 +550,7 @@
       if (activeTeam && activeTeam.trail && activeTeam.trail.length) {
         const p = activeTeam.trail[activeTeam.trail.length - 1];
         document.getElementById("gpsReadout").textContent =
-          `${p.lat.toFixed(4)}°N, ${Math.abs(p.lng).toFixed(4)}°W`;
+          p.lat.toFixed(4) + "°N, " + Math.abs(p.lng).toFixed(4) + "°W";
       }
     }
 
@@ -568,16 +566,15 @@
         }
 
         const pts = (team.trail || []).length;
-        div.innerHTML = `
-          <div class="team-meta">
-            <span class="dot" style="background:${team.color}"></span>
-            <div>
-              <div class="team-name">${escapeHtml(team.name)}</div>
-              <div class="team-sub">${escapeHtml(team.role)} · ${pts} punkt</div>
-            </div>
-          </div>
-          <button class="small-btn" data-select="${team.id}">Vel</button>
-        `;
+        div.innerHTML =
+          '<div class="team-meta">' +
+            '<span class="dot" style="background:' + team.color + '"></span>' +
+            '<div>' +
+              '<div class="team-name">' + escapeHtml(team.name) + '</div>' +
+              '<div class="team-sub">' + escapeHtml(team.role) + ' · ' + pts + ' punkt</div>' +
+            '</div>' +
+          '</div>' +
+          '<button class="small-btn" data-select="' + team.id + '">Vel</button>';
 
         div.querySelector("[data-select]").addEventListener("click", () => {
           selectedTeamId = team.id;
@@ -604,14 +601,12 @@
       const last = team.trail[team.trail.length - 1];
 
       if (options.isLiveGps) {
-        // Vraka ónákøm GPS-punkt (t.d. innandura har accuracy er stór)
         if (typeof options.accuracy === "number" && options.accuracy > 60) {
           return false;
         }
         if (last) {
           const dist = distanceMeters(last.lat, last.lng, lat, lng);
           const dtSec = Math.max(1, (now - (last.t || now)) / 1000);
-          // Vraka ógvulig hopp sum mest sannlíkt eru GPS-feilur
           if (dist < 4) return false;
           if (dist > 350 && dtSec < 15) return false;
         }
@@ -648,11 +643,11 @@
       const nameInput = document.getElementById("newMemberName");
       const role = document.getElementById("newMemberRole").value;
       const color = document.getElementById("newMemberColor").value;
-      const name = nameInput.value.trim() || `Lið ${state.teams.length + 1}`;
+      const name = nameInput.value.trim() || ("Lið " + (state.teams.length + 1));
       const center = map.getCenter();
 
       const newTeam = {
-        id: "lið-" + Date.now(),
+        id: "lid-" + Date.now(),
         name,
         role,
         color,
@@ -732,27 +727,17 @@
     document.getElementById("exportGpxBtn").addEventListener("click", () => {
       const trkSegs = state.teams.map((t) => {
         const pts = (t.trail || [])
-          .map(p => `      <trkpt lat="${p.lat}" lon="${p.lng}"><time>${new Date(p.t || Date.now()).toISOString()}</time></trkpt>`)
-          .join("
-");
-        return `  <trk>
-    <name>${escapeHtml(t.name)}</name>
-    <trkseg>
-${pts}
-    </trkseg>
-  </trk>`;
-      }).join("
-");
+          .map(p => '      <trkpt lat="' + p.lat + '" lon="' + p.lng + '"><time>' + new Date(p.t || Date.now()).toISOString() + '</time></trkpt>')
+          .join("\n");
+        return '  <trk>\n    <name>' + escapeHtml(t.name) + '</name>\n    <trkseg>\n' + pts + '\n    </trkseg>\n  </trk>';
+      }).join("\n");
 
-      const gpx = `<?xml version="1.0" encoding="UTF-8"?>
-<gpx version="1.1" creator="Fjallaleiting">
-${trkSegs}
-</gpx>`;
+      const gpx = '<?xml version="1.0" encoding="UTF-8"?>\n<gpx version="1.1" creator="Fjallaleiting">\n' + trkSegs + '\n</gpx>';
       const blob = new Blob([gpx], { type: "application/gpx+xml" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = `fjallaleiting-${roomCode.toLowerCase()}.gpx`;
+      a.download = "fjallaleiting-" + roomCode.toLowerCase() + ".gpx";
       a.click();
       URL.revokeObjectURL(url);
     });
@@ -761,7 +746,7 @@ ${trkSegs}
       const code = document.getElementById("roomCodeInput").value.trim().toUpperCase();
       if (!code) return;
       roomCode = code;
-      document.getElementById("modeLabel").textContent = `Livandi leiting · Kota: ${roomCode}`;
+      document.getElementById("modeLabel").textContent = "Livandi leiting · Kota: " + roomCode;
       subscribeToRoom(roomCode);
     });
 
@@ -769,7 +754,7 @@ ${trkSegs}
       const code = "FJALL-" + Math.floor(100 + Math.random() * 900);
       roomCode = code;
       document.getElementById("roomCodeInput").value = code;
-      document.getElementById("modeLabel").textContent = `Livandi leiting · Kota: ${roomCode}`;
+      document.getElementById("modeLabel").textContent = "Livandi leiting · Kota: " + roomCode;
       subscribeToRoom(roomCode);
       persistState();
     });
@@ -779,7 +764,7 @@ ${trkSegs}
       url.searchParams.set("room", roomCode);
       try {
         await navigator.clipboard.writeText(url.toString());
-        alert(`Leinkja avritað fyri kotu ${roomCode}!`);
+        alert("Leinkja avritað fyri kotu " + roomCode + "!");
       } catch {
         prompt("Avrita leinkjuna her:", url.toString());
       }
