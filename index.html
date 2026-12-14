@@ -397,6 +397,7 @@
     let roomCode = (new URLSearchParams(location.search).get("room") || "VAGAR-1").toUpperCase();
     document.getElementById("roomCodeInput").value = roomCode;
 
+    // Byrjar uttan gomul royndarspor, so eingin strika verður teknað frá øðrum øki
     let state = {
       teams: [
         {
@@ -404,21 +405,14 @@
           name: "Lið 1 — Ryggurin",
           role: "Leitari",
           color: "#38bdf8",
-          trail: [
-            { lat: 62.0455, lng: -7.1920, t: Date.now() - 180000 },
-            { lat: 62.0485, lng: -7.1890, t: Date.now() - 120000 },
-            { lat: 62.0512, lng: -7.1850, t: Date.now() - 60000 }
-          ]
+          trail: []
         },
         {
           id: "lið-2",
           name: "Lið 2 — Dalurin",
           role: "Hundalið",
           color: "#f97316",
-          trail: [
-            { lat: 62.0430, lng: -7.1980, t: Date.now() - 150000 },
-            { lat: 62.0450, lng: -7.2030, t: Date.now() - 75000 }
-          ]
+          trail: []
         }
       ]
     };
@@ -432,6 +426,19 @@
     let unsubscribeDoc = null;
 
     const layersByTeam = new Map();
+
+    // Frástøða í metrum millum tvey GPS-punkt (Haversine)
+    function distanceMeters(lat1, lon1, lat2, lon2) {
+      const R = 6371000;
+      const toRad = (deg) => (deg * Math.PI) / 180;
+      const dLat = toRad(lat2 - lat1);
+      const dLon = toRad(lon2 - lon1);
+      const a =
+        Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+        Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) *
+        Math.sin(dLon / 2) * Math.sin(dLon / 2);
+      return 2 * R * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+    }
 
     async function initFirebase() {
       try {
@@ -505,7 +512,7 @@
         const latLngs = trail.map(p => [p.lat, p.lng]);
         const latest = trail[trail.length - 1];
 
-        const polyline = showTrails
+        const polyline = (showTrails && latLngs.length >= 2)
           ? L.polyline(latLngs, { color: team.color, weight: 4, opacity: 0.9 }).addTo(map)
           : null;
 
@@ -588,12 +595,31 @@
       renderTeamList();
     }
 
-    function addPointToTeam(teamId, lat, lng) {
+    function addPointToTeam(teamId, lat, lng, options = {}) {
       const team = state.teams.find(t => t.id === teamId) || state.teams[0];
-      if (!team) return;
+      if (!team) return false;
       team.trail = team.trail || [];
-      team.trail.push({ lat, lng, t: Date.now() });
+
+      const now = Date.now();
+      const last = team.trail[team.trail.length - 1];
+
+      if (options.isLiveGps) {
+        // Vraka ónákøm GPS-punkt (t.d. innandura har accuracy er stór)
+        if (typeof options.accuracy === "number" && options.accuracy > 60) {
+          return false;
+        }
+        if (last) {
+          const dist = distanceMeters(last.lat, last.lng, lat, lng);
+          const dtSec = Math.max(1, (now - (last.t || now)) / 1000);
+          // Vraka ógvulig hopp sum mest sannlíkt eru GPS-feilur
+          if (dist < 4) return false;
+          if (dist > 350 && dtSec < 15) return false;
+        }
+      }
+
+      team.trail.push({ lat, lng, t: now });
       persistState();
+      return true;
     }
 
     function escapeHtml(str) {
@@ -660,7 +686,15 @@
       if (!navigator.geolocation) return alert("GPS er ikki tøk á hesi eind.");
       watchId = navigator.geolocation.watchPosition(
         (pos) => {
-          addPointToTeam(selectedTeamId, pos.coords.latitude, pos.coords.longitude);
+          const added = addPointToTeam(
+            selectedTeamId,
+            pos.coords.latitude,
+            pos.coords.longitude,
+            { isLiveGps: true, accuracy: pos.coords.accuracy }
+          );
+          if (added) {
+            map.panTo([pos.coords.latitude, pos.coords.longitude]);
+          }
         },
         () => alert("Feilur við livandi GPS-sporing."),
         { enableHighAccuracy: true, maximumAge: 5000 }
@@ -699,11 +733,21 @@
       const trkSegs = state.teams.map((t) => {
         const pts = (t.trail || [])
           .map(p => `      <trkpt lat="${p.lat}" lon="${p.lng}"><time>${new Date(p.t || Date.now()).toISOString()}</time></trkpt>`)
-          .join("\n");
-        return `  <trk>\n    <name>${escapeHtml(t.name)}</name>\n    <trkseg>\n${pts}\n    </trkseg>\n  </trk>`;
-      }).join("\n");
+          .join("
+");
+        return `  <trk>
+    <name>${escapeHtml(t.name)}</name>
+    <trkseg>
+${pts}
+    </trkseg>
+  </trk>`;
+      }).join("
+");
 
-      const gpx = `<?xml version="1.0" encoding="UTF-8"?>\n<gpx version="1.1" creator="Fjallaleiting">\n${trkSegs}\n</gpx>`;
+      const gpx = `<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="Fjallaleiting">
+${trkSegs}
+</gpx>`;
       const blob = new Blob([gpx], { type: "application/gpx+xml" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
