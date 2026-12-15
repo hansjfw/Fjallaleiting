@@ -159,6 +159,39 @@
       background: #162032;
     }
 
+    /* Týðilig navnaskelti á kortinum */
+    .leaflet-tooltip.searcher-label {
+      background: rgba(15, 23, 42, 0.92);
+      color: #f8fafc;
+      border: 1.5px solid #38bdf8;
+      border-radius: 8px;
+      padding: 3px 8px;
+      font-size: 12px;
+      font-weight: 700;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.45);
+      white-space: nowrap;
+    }
+
+    .leaflet-tooltip.searcher-label::before {
+      display: none;
+    }
+
+    .label-dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      margin-right: 5px;
+      vertical-align: middle;
+    }
+
+    .label-time {
+      font-weight: 400;
+      font-size: 11px;
+      color: #94a3b8;
+      margin-left: 4px;
+    }
+
     .controls-bar {
       padding: 10px;
       display: grid;
@@ -207,7 +240,7 @@
       display: flex;
       flex-direction: column;
       gap: 8px;
-      max-height: 350px;
+      max-height: 360px;
       overflow-y: auto;
     }
 
@@ -321,7 +354,7 @@
     </div>
     <div>Kort: <strong id="mapLayerLabel">Myndakort</strong></div>
     <div>GPS: <strong id="gpsReadout">62.0448°N, 7.1935°W</strong></div>
-    <div>Lið: <strong id="teamCountReadout">0</strong> · Sporpunkt: <strong id="pointCountReadout">0</strong></div>
+    <div>Inni á korti: <strong id="activeOnMapReadout">0</strong> / <strong id="teamCountReadout">0</strong> · Punkt: <strong id="pointCountReadout">0</strong></div>
   </div>
 
   <div class="main-layout">
@@ -329,11 +362,13 @@
       <div id="map"></div>
       <div class="controls-bar">
         <button id="switchMapBtn" class="btn-blue">Skift kortlag</button>
+        <button id="fitAllBtn" class="btn-blue">Vís øll á korti</button>
         <button id="myPosBtn" class="btn-amber">Eg eri á staðnum</button>
         <button id="liveGpsBtn" class="btn-green">Livandi GPS: FRÁ</button>
         <button id="simStepBtn" class="btn-blue">Nýtt GPS-punkt</button>
         <button id="simToggleBtn">Simulera gongu</button>
         <button id="toggleTrailsBtn">Fjal / Vís spor</button>
+        <button id="toggleLabelsBtn">Fjal / Vís nøvn</button>
         <button id="clearTrailsBtn" class="btn-red">Strika spor</button>
         <button id="exportGpxBtn">Flyt út GPX</button>
       </div>
@@ -502,6 +537,7 @@
 
     let selectedTeamId = "lid-1";
     let showTrails = true;
+    let showNameLabels = true;
     let simTimer = null;
     let watchId = null;
     let db = null;
@@ -521,6 +557,19 @@
         Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) *
         Math.sin(dLon / 2) * Math.sin(dLon / 2);
       return 2 * R * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+    }
+
+    function formatTimeShort(ts) {
+      if (!ts) return "";
+      const d = new Date(ts);
+      const hh = String(d.getHours()).padStart(2, "0");
+      const mm = String(d.getMinutes()).padStart(2, "0");
+      return hh + ":" + mm;
+    }
+
+    function isRecentlyActive(ts) {
+      if (!ts) return false;
+      return (Date.now() - ts) < 120000; // virkin innan seinastu 2 min
     }
 
     async function initFirebase() {
@@ -591,12 +640,14 @@
     function renderMap() {
       clearMapLayers();
       let totalPoints = 0;
+      let visibleOnMap = 0;
 
       state.teams.forEach((team) => {
         const trail = team.trail || [];
         totalPoints += trail.length;
         if (!trail.length || team.approved === false) return;
 
+        visibleOnMap += 1;
         const latLngs = trail.map(p => [p.lat, p.lng]);
         const latest = trail[trail.length - 1];
 
@@ -625,9 +676,27 @@
           .bindPopup(
             "<strong>" + escapeHtml(team.name) + "</strong><br>" +
             escapeHtml(team.role) + (team.phone ? " · " + escapeHtml(team.phone) : "") + "<br>" +
+            "Seinast: " + formatTimeShort(latest.t) + "<br>" +
             latest.lat.toFixed(4) + "°N, " + Math.abs(latest.lng).toFixed(4) + "°W"
           )
           .addTo(map);
+
+        if (showNameLabels) {
+          const live = isRecentlyActive(latest.t);
+          const statusColor = live ? "#10b981" : "#94a3b8";
+          const timeStr = latest.t ? " · " + formatTimeShort(latest.t) : "";
+          const labelHtml =
+            '<span class="label-dot" style="background:' + statusColor + '"></span>' +
+            escapeHtml(team.name) +
+            '<span class="label-time">' + timeStr + '</span>';
+
+          marker.bindTooltip(labelHtml, {
+            permanent: true,
+            direction: "right",
+            offset: [10, 0],
+            className: "searcher-label"
+          });
+        }
 
         marker.on("click", () => {
           selectedTeamId = team.id;
@@ -637,6 +706,7 @@
         layersByTeam.set(team.id, { marker, polyline, dots });
       });
 
+      document.getElementById("activeOnMapReadout").textContent = String(visibleOnMap);
       document.getElementById("teamCountReadout").textContent = String(state.teams.length);
       document.getElementById("pointCountReadout").textContent = String(totalPoints);
 
@@ -649,6 +719,22 @@
         const c = map.getCenter();
         document.getElementById("gpsReadout").textContent =
           c.lat.toFixed(4) + "°N, " + Math.abs(c.lng).toFixed(4) + "°W";
+      }
+    }
+
+    function fitAllActiveOnMap() {
+      const bounds = [];
+      state.teams.forEach((team) => {
+        if (team.approved === false || !team.trail || !team.trail.length) return;
+        const latest = team.trail[team.trail.length - 1];
+        bounds.push([latest.lat, latest.lng]);
+      });
+      if (bounds.length === 1) {
+        map.setView(bounds[0], 14);
+      } else if (bounds.length > 1) {
+        map.fitBounds(bounds, { padding: [50, 50], maxZoom: 15 });
+      } else {
+        alert("Eingin leitari hevur sent GPS-støðu á kortið enn.");
       }
     }
 
@@ -693,11 +779,20 @@
           div.style.borderColor = team.color;
         }
 
-        const pts = (team.trail || []).length;
+        const trail = team.trail || [];
+        const pts = trail.length;
+        const lastPt = trail[pts - 1];
         const isApproved = team.approved !== false;
-        const statusBadge = isApproved
-          ? '<span class="badge-approved">Virkið · Sendir GPS</span>'
-          : '<span class="badge-pending">Bíðar eftir góðkenning</span>';
+
+        let statusBadge = "";
+        if (!isApproved) {
+          statusBadge = '<span class="badge-pending">Bíðar eftir góðkenning</span>';
+        } else if (lastPt) {
+          const live = isRecentlyActive(lastPt.t);
+          statusBadge = '<span class="badge-approved">' + (live ? 'Á korti nú · ' : 'Á korti · ') + formatTimeShort(lastPt.t) + '</span>';
+        } else {
+          statusBadge = '<span class="badge-approved">Góðkendur · Bíðar eftir GPS</span>';
+        }
 
         const smsBtnHtml = team.phone
           ? '<button class="small-btn btn-amber" data-sms="' + team.id + '" title="Send SMS-leinkju">SMS</button>'
@@ -714,7 +809,7 @@
           '</div>' +
           '<div class="team-actions">' +
             smsBtnHtml +
-            '<button class="small-btn" data-select="' + team.id + '">Vel</button>' +
+            '<button class="small-btn" data-select="' + team.id + '">Finn</button>' +
           '</div>';
 
         div.querySelector("[data-select]").addEventListener("click", () => {
@@ -723,7 +818,11 @@
             document.getElementById("pendingPhoneSelect").value = team.id;
           }
           const last = (team.trail || []).slice(-1)[0];
-          if (last) map.panTo([last.lat, last.lng]);
+          if (last) {
+            map.setView([last.lat, last.lng], 15);
+            const layerInfo = layersByTeam.get(team.id);
+            if (layerInfo && layerInfo.marker) layerInfo.marker.openPopup();
+          }
           renderAll();
         });
 
@@ -804,7 +903,7 @@
       if (!team && typedPhone) {
         team = {
           id: "lid-" + Date.now(),
-          name: "Leitari (" + typedPhone + ")",
+          name: typedPhone,
           phone: typedPhone,
           role: "Leitari",
           color: "#10b981",
@@ -824,7 +923,7 @@
       selectedTeamId = team.id;
 
       document.getElementById("joinStatusText").innerHTML =
-        '<span style="color:#6ee7b7;font-weight:700;">Góðkent: ' + escapeHtml(team.name) + ' (' + escapeHtml(team.phone) + ')</span> — liðið er virkið og sendir GPS-støðu.';
+        '<span style="color:#6ee7b7;font-weight:700;">Góðkent: ' + escapeHtml(team.name) + '</span> — liðið er virkið og sendir GPS-støðu.';
 
       persistState(false);
       startLiveGpsForTeam(team.id);
@@ -871,6 +970,8 @@
       applyBaseLayer(activeLayerIndex + 1);
     });
 
+    document.getElementById("fitAllBtn").addEventListener("click", fitAllActiveOnMap);
+
     map.on("click", (e) => {
       if (!selectedTeamId && state.teams[0]) selectedTeamId = state.teams[0].id;
       if (selectedTeamId) {
@@ -890,7 +991,7 @@
       const color = document.getElementById("newMemberColor").value;
 
       const phone = normalizePhone(phoneInput.value);
-      const name = nameInput.value.trim() || (phone ? "Leitari " + phone : "Lið " + (state.teams.length + 1));
+      const name = nameInput.value.trim() || (phone ? phone : "Lið " + (state.teams.length + 1));
 
       if (!phone) {
         return alert("Skriva telefonnummar (t.d. 123456), so viðkomandi kann góðkenna seg.");
@@ -964,6 +1065,11 @@
 
     document.getElementById("toggleTrailsBtn").addEventListener("click", () => {
       showTrails = !showTrails;
+      renderMap();
+    });
+
+    document.getElementById("toggleLabelsBtn").addEventListener("click", () => {
+      showNameLabels = !showNameLabels;
       renderMap();
     });
 
