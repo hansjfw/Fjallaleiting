@@ -133,7 +133,7 @@
 
     .main-layout {
       display: grid;
-      grid-template-columns: 1fr 320px;
+      grid-template-columns: 1fr 345px;
       gap: 12px;
       padding: 12px 14px;
       flex: 1;
@@ -154,8 +154,8 @@
 
     #map {
       width: 100%;
-      height: 58vh;
-      min-height: 380px;
+      height: 56vh;
+      min-height: 360px;
       background: #162032;
     }
 
@@ -181,12 +181,17 @@
       padding: 12px;
     }
 
+    .panel-box.highlight-box {
+      border-color: rgba(16, 185, 129, 0.65);
+      background: linear-gradient(180deg, rgba(16, 185, 129, 0.11), var(--bg-card));
+    }
+
     .panel-box h2 {
       font-size: 0.85rem;
       text-transform: uppercase;
       letter-spacing: 0.04em;
       color: var(--muted);
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
 
     .form-row {
@@ -202,7 +207,7 @@
       display: flex;
       flex-direction: column;
       gap: 8px;
-      max-height: 320px;
+      max-height: 350px;
       overflow-y: auto;
     }
 
@@ -245,9 +250,43 @@
       color: var(--muted);
     }
 
+    .team-actions {
+      display: flex;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .badge-approved {
+      display: inline-block;
+      font-size: 0.68rem;
+      padding: 2px 6px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.16);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      margin-top: 3px;
+    }
+
+    .badge-pending {
+      display: inline-block;
+      font-size: 0.68rem;
+      padding: 2px 6px;
+      border-radius: 999px;
+      background: rgba(245, 158, 11, 0.16);
+      color: #fcd34d;
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      margin-top: 3px;
+    }
+
     .small-btn {
       padding: 5px 8px;
+      font-size: 0.74rem;
+    }
+
+    .helper-text {
       font-size: 0.75rem;
+      color: var(--muted);
+      line-height: 1.4;
     }
   </style>
 </head>
@@ -262,7 +301,7 @@
     </div>
 
     <div class="room-bar">
-      <input id="roomCodeInput" type="text" placeholder="Kotur (t.d. VAGAR-1)" style="width: 135px; text-transform: uppercase;" />
+      <input id="roomCodeInput" type="text" placeholder="Kota (t.d. VAGAR-1)" style="width: 135px; text-transform: uppercase;" />
       <button id="joinRoomBtn" class="btn-blue">Far inn</button>
       <button id="newRoomBtn" class="btn-green">Nýggj kota</button>
       <button id="copyLinkBtn">Avrita leinkju</button>
@@ -301,26 +340,50 @@
     </div>
 
     <div class="side-panel">
-      <div class="panel-box">
-        <h2>Legg leitarlið inn</h2>
+      <!-- 1. Leitarin velur telefonnummar og trýstur á Góðkenn og deil GPS -->
+      <div class="panel-box highlight-box">
+        <h2>Góðkenn og deil GPS</h2>
+        <p id="joinStatusText" class="helper-text" style="margin-bottom: 8px;">
+          Vel títt telefonnummar (ella skriva tað niðanfyri) og trýst á knøttin fyri at virkja liðið og senda GPS-støðu.
+        </p>
         <div class="form-row">
-          <input id="newMemberName" type="text" placeholder="Navn á liði / leitara" />
+          <select id="pendingPhoneSelect">
+            <option value="">-- Vel títt telefonnummar --</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <input id="selfPhoneInput" type="tel" placeholder="Ella skriva tlf. (t.d. 123456)" />
+        </div>
+        <div class="form-row" style="margin-bottom: 0;">
+          <button id="approveAndShareBtn" class="btn-green" style="width: 100%; padding: 10px;">
+            Góðkenn og deil GPS
+          </button>
+        </div>
+      </div>
+
+      <!-- 2. Liðleiðari leggur fólk afturat við telefonnummari -->
+      <div class="panel-box">
+        <h2>Legg leitara afturat</h2>
+        <div class="form-row">
+          <input id="newMemberName" type="text" placeholder="Navn (t.d. Jógvan)" />
+          <input id="newMemberPhone" type="tel" placeholder="Tlf. (t.d. 123456)" />
+        </div>
+        <div class="form-row">
           <select id="newMemberRole">
             <option value="Leitari">Leitari</option>
             <option value="Liðleiðari">Liðleiðari</option>
             <option value="Hundalið">Hundalið</option>
             <option value="Sjúkralið">Sjúkralið</option>
           </select>
+          <input id="newMemberColor" type="color" value="#38bdf8" style="width: 48px; padding: 3px; flex: 0 0 48px;" />
+          <button id="addMemberBtn" class="btn-blue">Legg afturat</button>
         </div>
-        <div class="form-row">
-          <input id="newMemberColor" type="color" value="#38bdf8" style="width: 48px; padding: 3px;" />
-          <button id="addMemberBtn" class="btn-green" style="flex: 1;">Legg afturat</button>
-        </div>
-        <p style="font-size: 0.75rem; color: var(--muted);">
-          Tú kanst eisini trýsta á kortið fyri at flyta valda liðið ella seta eitt nýtt punkt.
+        <p class="helper-text">
+          Viðkomandi stendur sum <strong>Bíðar eftir góðkenning</strong>, til hann/hon velur sítt nummar og trýstur á <em>«Góðkenn og deil GPS»</em>.
         </p>
       </div>
 
+      <!-- 3. Listi yvir lið og leitarar -->
       <div class="panel-box">
         <h2>Leitarlið og gingin spor</h2>
         <div id="teamList" class="team-list"></div>
@@ -395,23 +458,39 @@
     setTimeout(() => map.invalidateSize(), 250);
     window.addEventListener("resize", () => map.invalidateSize());
 
-    let roomCode = (new URLSearchParams(location.search).get("room") || "VAGAR-1").toUpperCase();
+    const params = new URLSearchParams(location.search);
+    let roomCode = (params.get("room") || "VAGAR-1").toUpperCase();
+    const urlPhoneParam = params.get("phone") || "";
     document.getElementById("roomCodeInput").value = roomCode;
+
+    function normalizePhone(raw) {
+      let cleaned = String(raw || "").replace(/[^0-9+]/g, "");
+      if (!cleaned) return "";
+      if (cleaned.startsWith("00")) {
+        cleaned = "+" + cleaned.slice(2);
+      } else if (!cleaned.startsWith("+")) {
+        if (cleaned.length === 6) {
+          cleaned = "+298" + cleaned;
+        } else {
+          cleaned = "+" + cleaned;
+        }
+      }
+      return cleaned;
+    }
+
+    if (urlPhoneParam) {
+      document.getElementById("selfPhoneInput").value = normalizePhone(urlPhoneParam);
+    }
 
     function createDefaultTeams() {
       return [
         {
           id: "lid-1",
           name: "Lið 1 — Ryggurin",
+          phone: "",
           role: "Leitari",
           color: "#38bdf8",
-          trail: []
-        },
-        {
-          id: "lid-2",
-          name: "Lið 2 — Dalurin",
-          role: "Hundalið",
-          color: "#f97316",
+          approved: true,
           trail: []
         }
       ];
@@ -516,7 +595,7 @@
       state.teams.forEach((team) => {
         const trail = team.trail || [];
         totalPoints += trail.length;
-        if (!trail.length) return;
+        if (!trail.length || team.approved === false) return;
 
         const latLngs = trail.map(p => [p.lat, p.lng]);
         const latest = trail[trail.length - 1];
@@ -543,7 +622,11 @@
           fillColor: team.color,
           fillOpacity: 1
         })
-          .bindPopup("<strong>" + escapeHtml(team.name) + "</strong><br>" + escapeHtml(team.role) + "<br>" + latest.lat.toFixed(4) + "°N, " + Math.abs(latest.lng).toFixed(4) + "°W")
+          .bindPopup(
+            "<strong>" + escapeHtml(team.name) + "</strong><br>" +
+            escapeHtml(team.role) + (team.phone ? " · " + escapeHtml(team.phone) : "") + "<br>" +
+            latest.lat.toFixed(4) + "°N, " + Math.abs(latest.lng).toFixed(4) + "°W"
+          )
           .addTo(map);
 
         marker.on("click", () => {
@@ -569,6 +652,36 @@
       }
     }
 
+    function renderPhoneSelector() {
+      const select = document.getElementById("pendingPhoneSelect");
+      const currentVal = select.value;
+      select.innerHTML = '<option value="">-- Vel títt telefonnummar --</option>';
+
+      const withPhone = state.teams.filter(t => t.phone);
+      withPhone.forEach((team) => {
+        const opt = document.createElement("option");
+        opt.value = team.id;
+        const statusText = team.approved === false ? " (Bíðar)" : " (Virkið)";
+        opt.textContent = team.phone + " — " + team.name + statusText;
+        select.appendChild(opt);
+      });
+
+      if (currentVal && withPhone.some(t => t.id === currentVal)) {
+        select.value = currentVal;
+      } else if (urlPhoneParam) {
+        const normUrl = normalizePhone(urlPhoneParam);
+        const found = withPhone.find(t => normalizePhone(t.phone) === normUrl);
+        if (found) select.value = found.id;
+      }
+    }
+
+    function buildInviteUrl(phone) {
+      const url = new URL(location.href);
+      url.searchParams.set("room", roomCode);
+      if (phone) url.searchParams.set("phone", phone);
+      return url.toString();
+    }
+
     function renderTeamList() {
       const container = document.getElementById("teamList");
       container.innerHTML = "";
@@ -581,22 +694,47 @@
         }
 
         const pts = (team.trail || []).length;
+        const isApproved = team.approved !== false;
+        const statusBadge = isApproved
+          ? '<span class="badge-approved">Virkið · Sendir GPS</span>'
+          : '<span class="badge-pending">Bíðar eftir góðkenning</span>';
+
+        const smsBtnHtml = team.phone
+          ? '<button class="small-btn btn-amber" data-sms="' + team.id + '" title="Send SMS-leinkju">SMS</button>'
+          : '';
+
         div.innerHTML =
           '<div class="team-meta">' +
             '<span class="dot" style="background:' + team.color + '"></span>' +
             '<div>' +
               '<div class="team-name">' + escapeHtml(team.name) + '</div>' +
-              '<div class="team-sub">' + escapeHtml(team.role) + ' · ' + pts + ' punkt</div>' +
+              '<div class="team-sub">' + escapeHtml(team.role) + (team.phone ? ' · ' + escapeHtml(team.phone) : '') + ' · ' + pts + ' pkt</div>' +
+              statusBadge +
             '</div>' +
           '</div>' +
-          '<button class="small-btn" data-select="' + team.id + '">Vel</button>';
+          '<div class="team-actions">' +
+            smsBtnHtml +
+            '<button class="small-btn" data-select="' + team.id + '">Vel</button>' +
+          '</div>';
 
         div.querySelector("[data-select]").addEventListener("click", () => {
           selectedTeamId = team.id;
+          if (team.phone) {
+            document.getElementById("pendingPhoneSelect").value = team.id;
+          }
           const last = (team.trail || []).slice(-1)[0];
           if (last) map.panTo([last.lat, last.lng]);
           renderAll();
         });
+
+        const smsBtn = div.querySelector("[data-sms]");
+        if (smsBtn) {
+          smsBtn.addEventListener("click", () => {
+            const link = buildInviteUrl(team.phone);
+            const msg = "Fjallaleiting (" + roomCode + "): Trýst á leinkjuna, vel títt nummar og trýst á 'Góðkenn og deil GPS': " + link;
+            location.href = "sms:" + encodeURIComponent(team.phone) + "?body=" + encodeURIComponent(msg);
+          });
+        }
 
         container.appendChild(div);
       });
@@ -604,14 +742,105 @@
 
     function renderAll() {
       renderMap();
+      renderPhoneSelector();
       renderTeamList();
     }
+
+    function startLiveGpsForTeam(teamId) {
+      if (!navigator.geolocation) {
+        alert("GPS er ikki tøk á hesi eind.");
+        return;
+      }
+      if (watchId !== null) {
+        navigator.geolocation.clearWatch(watchId);
+        watchId = null;
+      }
+
+      const liveBtn = document.getElementById("liveGpsBtn");
+      liveBtn.textContent = "Livandi GPS: TIL";
+
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          addPointToTeam(teamId, pos.coords.latitude, pos.coords.longitude);
+          map.setView([pos.coords.latitude, pos.coords.longitude], 14);
+        },
+        () => {},
+        { enableHighAccuracy: true, timeout: 8000 }
+      );
+
+      watchId = navigator.geolocation.watchPosition(
+        (pos) => {
+          const added = addPointToTeam(
+            teamId,
+            pos.coords.latitude,
+            pos.coords.longitude,
+            { isLiveGps: true, accuracy: pos.coords.accuracy }
+          );
+          if (added) {
+            map.panTo([pos.coords.latitude, pos.coords.longitude]);
+          }
+        },
+        () => alert("Fekk ikki livandi GPS-støðu. Kanna loyvi til staðseting í kaganum."),
+        { enableHighAccuracy: true, maximumAge: 5000 }
+      );
+    }
+
+    document.getElementById("pendingPhoneSelect").addEventListener("change", (e) => {
+      const team = state.teams.find(t => t.id === e.target.value);
+      if (team && team.phone) {
+        document.getElementById("selfPhoneInput").value = team.phone;
+      }
+    });
+
+    document.getElementById("approveAndShareBtn").addEventListener("click", () => {
+      const selectedId = document.getElementById("pendingPhoneSelect").value;
+      const typedPhone = normalizePhone(document.getElementById("selfPhoneInput").value);
+
+      let team = state.teams.find(t => t.id === selectedId);
+      if (!team && typedPhone) {
+        team = state.teams.find(t => normalizePhone(t.phone) === typedPhone);
+      }
+
+      if (!team && typedPhone) {
+        team = {
+          id: "lid-" + Date.now(),
+          name: "Leitari (" + typedPhone + ")",
+          phone: typedPhone,
+          role: "Leitari",
+          color: "#10b981",
+          approved: true,
+          approvedAt: Date.now(),
+          trail: []
+        };
+        state.teams.push(team);
+      }
+
+      if (!team) {
+        return alert("Vel títt telefonnummar á listanum ella skriva nummarið í kassan omanfyri.");
+      }
+
+      team.approved = true;
+      team.approvedAt = Date.now();
+      selectedTeamId = team.id;
+
+      document.getElementById("joinStatusText").innerHTML =
+        '<span style="color:#6ee7b7;font-weight:700;">Góðkent: ' + escapeHtml(team.name) + ' (' + escapeHtml(team.phone) + ')</span> — liðið er virkið og sendir GPS-støðu.';
+
+      persistState(false);
+      startLiveGpsForTeam(team.id);
+    });
 
     function addPointToTeam(teamId, lat, lng, options = {}) {
       const team = state.teams.find(t => t.id === teamId) || state.teams[0];
       if (!team) return false;
-      team.trail = team.trail || [];
+      if (team.approved === false) {
+        if (!options.isLiveGps) {
+          alert("Liðið bíðar eftir góðkenning. Vel telefonnummarið og trýst á «Góðkenn og deil GPS» fyrst.");
+        }
+        return false;
+      }
 
+      team.trail = team.trail || [];
       const now = Date.now();
       const last = team.trail[team.trail.length - 1];
 
@@ -656,22 +885,31 @@
 
     document.getElementById("addMemberBtn").addEventListener("click", () => {
       const nameInput = document.getElementById("newMemberName");
+      const phoneInput = document.getElementById("newMemberPhone");
       const role = document.getElementById("newMemberRole").value;
       const color = document.getElementById("newMemberColor").value;
-      const name = nameInput.value.trim() || ("Lið " + (state.teams.length + 1));
-      const center = map.getCenter();
+
+      const phone = normalizePhone(phoneInput.value);
+      const name = nameInput.value.trim() || (phone ? "Leitari " + phone : "Lið " + (state.teams.length + 1));
+
+      if (!phone) {
+        return alert("Skriva telefonnummar (t.d. 123456), so viðkomandi kann góðkenna seg.");
+      }
 
       const newTeam = {
         id: "lid-" + Date.now(),
         name,
+        phone,
         role,
         color,
-        trail: [{ lat: center.lat, lng: center.lng, t: Date.now() }]
+        approved: false,
+        trail: []
       };
 
       state.teams.push(newTeam);
       selectedTeamId = newTeam.id;
       nameInput.value = "";
+      phoneInput.value = "";
       persistState(false);
     });
 
@@ -679,8 +917,10 @@
       if (!navigator.geolocation) return alert("GPS er ikki tøk á hesi eind.");
       navigator.geolocation.getCurrentPosition(
         (pos) => {
-          addPointToTeam(selectedTeamId, pos.coords.latitude, pos.coords.longitude);
-          map.setView([pos.coords.latitude, pos.coords.longitude], 14);
+          const ok = addPointToTeam(selectedTeamId, pos.coords.latitude, pos.coords.longitude);
+          if (ok) {
+            map.setView([pos.coords.latitude, pos.coords.longitude], 14);
+          }
         },
         () => alert("Fekk ikki GPS-støðu. Kanna loyvi til staðseting.")
       );
@@ -693,23 +933,11 @@
         btn.target.textContent = "Livandi GPS: FRÁ";
         return;
       }
-      if (!navigator.geolocation) return alert("GPS er ikki tøk á hesi eind.");
-      watchId = navigator.geolocation.watchPosition(
-        (pos) => {
-          const added = addPointToTeam(
-            selectedTeamId,
-            pos.coords.latitude,
-            pos.coords.longitude,
-            { isLiveGps: true, accuracy: pos.coords.accuracy }
-          );
-          if (added) {
-            map.panTo([pos.coords.latitude, pos.coords.longitude]);
-          }
-        },
-        () => alert("Feilur við livandi GPS-sporing."),
-        { enableHighAccuracy: true, maximumAge: 5000 }
-      );
-      btn.target.textContent = "Livandi GPS: TIL";
+      const team = state.teams.find(t => t.id === selectedTeamId) || state.teams[0];
+      if (!team || team.approved === false) {
+        return alert("Vel títt telefonnummar og trýst á «Góðkenn og deil GPS» fyrst.");
+      }
+      startLiveGpsForTeam(team.id);
     });
 
     function stepSimulation() {
@@ -803,13 +1031,12 @@
     });
 
     document.getElementById("copyLinkBtn").addEventListener("click", async () => {
-      const url = new URL(location.href);
-      url.searchParams.set("room", roomCode);
+      const url = buildInviteUrl("");
       try {
-        await navigator.clipboard.writeText(url.toString());
+        await navigator.clipboard.writeText(url);
         alert("Leinkja avritað fyri kotu " + roomCode + "!");
       } catch {
-        prompt("Avrita leinkjuna her:", url.toString());
+        prompt("Avrita leinkjuna her:", url);
       }
     });
 
