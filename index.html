@@ -133,7 +133,7 @@
 
     .main-layout {
       display: grid;
-      grid-template-columns: 1fr 345px;
+      grid-template-columns: 1fr 355px;
       gap: 12px;
       padding: 12px 14px;
       flex: 1;
@@ -159,7 +159,6 @@
       background: #162032;
     }
 
-    /* Týðilig navnaskelti á kortinum */
     .leaflet-tooltip.searcher-label {
       background: rgba(15, 23, 42, 0.92);
       color: #f8fafc;
@@ -219,6 +218,11 @@
       background: linear-gradient(180deg, rgba(16, 185, 129, 0.11), var(--bg-card));
     }
 
+    .panel-box.roster-box {
+      border-color: rgba(59, 130, 246, 0.55);
+      background: linear-gradient(180deg, rgba(59, 130, 246, 0.08), var(--bg-card));
+    }
+
     .panel-box h2 {
       font-size: 0.85rem;
       text-transform: uppercase;
@@ -235,6 +239,28 @@
     }
 
     .form-row input, .form-row select { flex: 1; min-width: 110px; }
+
+    .roster-preview {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      margin-bottom: 8px;
+      max-height: 150px;
+      overflow-y: auto;
+      font-size: 0.78rem;
+    }
+
+    .roster-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 4px 0;
+      border-bottom: 1px solid rgba(51, 65, 85, 0.55);
+    }
+
+    .roster-row:last-child { border-bottom: none; }
 
     .team-list {
       display: flex;
@@ -375,7 +401,37 @@
     </div>
 
     <div class="side-panel">
-      <!-- 1. Leitarin velur telefonnummar og trýstur á Góðkenn og deil GPS -->
+      <!-- 1. Goymdir listar við fólki -->
+      <div class="panel-box roster-box">
+        <h2>Goymdir fólkalistar</h2>
+        <div class="form-row">
+          <select id="savedRosterSelect">
+            <option value="">-- Vel goymdan lista --</option>
+          </select>
+          <button id="newRosterBtn" class="btn-blue small-btn">Nýggjur listi</button>
+          <button id="deleteRosterBtn" class="btn-red small-btn">Strika</button>
+        </div>
+        <div class="form-row">
+          <input id="rosterTitleInput" type="text" placeholder="Listanavn (t.d. Sjúkralið Vágar)" />
+        </div>
+        <div class="form-row">
+          <input id="rosterPersonName" type="text" placeholder="Navn" />
+          <input id="rosterPersonPhone" type="tel" placeholder="Tlf. (t.d. 123456)" />
+          <select id="rosterPersonRole">
+            <option value="Leitari">Leitari</option>
+            <option value="Liðleiðari">Liðleiðari</option>
+            <option value="Hundalið">Hundalið</option>
+            <option value="Sjúkralið">Sjúkralið</option>
+          </select>
+          <button id="addToRosterBtn" class="btn-green small-btn">+ Í lista</button>
+        </div>
+        <div id="rosterMembersPreview" class="roster-preview"></div>
+        <button id="loadRosterIntoRoomBtn" class="btn-blue" style="width: 100%;">
+          Set allan listan inn í kotuna
+        </button>
+      </div>
+
+      <!-- 2. Leitarin velur telefonnummar og trýstur á Góðkenn og deil GPS -->
       <div class="panel-box highlight-box">
         <h2>Góðkenn og deil GPS</h2>
         <p id="joinStatusText" class="helper-text" style="margin-bottom: 8px;">
@@ -396,9 +452,9 @@
         </div>
       </div>
 
-      <!-- 2. Liðleiðari leggur fólk afturat við telefonnummari -->
+      <!-- 3. Liðleiðari leggur fólk afturat við telefonnummari -->
       <div class="panel-box">
-        <h2>Legg leitara afturat</h2>
+        <h2>Legg einstakan leitara afturat</h2>
         <div class="form-row">
           <input id="newMemberName" type="text" placeholder="Navn (t.d. Jógvan)" />
           <input id="newMemberPhone" type="tel" placeholder="Tlf. (t.d. 123456)" />
@@ -418,7 +474,7 @@
         </p>
       </div>
 
-      <!-- 3. Listi yvir lið og leitarar -->
+      <!-- 4. Listi yvir lið og leitarar -->
       <div class="panel-box">
         <h2>Leitarlið og gingin spor</h2>
         <div id="teamList" class="team-list"></div>
@@ -436,6 +492,9 @@
       appId: "1:321301798439:web:84ae979a89a1859838b802",
       measurementId: "G-X7EFFELF9H"
     };
+
+    const ROSTER_STORAGE_KEY = "fjallaleiting_saved_rosters_v1";
+    const COLOR_PALETTE = ["#38bdf8", "#f97316", "#a855f7", "#eab308", "#ec4899", "#14b8a6", "#ef4444"];
 
     const map = L.map("map").setView([62.0448, -7.1935], 12);
 
@@ -517,6 +576,197 @@
       document.getElementById("selfPhoneInput").value = normalizePhone(urlPhoneParam);
     }
 
+    // Goymdir fólkalistar (í localStorage á eindini)
+    function loadSavedRosters() {
+      try {
+        const raw = localStorage.getItem(ROSTER_STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed) && parsed.length) return parsed;
+        }
+      } catch {}
+      return [
+        {
+          id: "listi-1",
+          name: "Fasti listin — Vágar",
+          members: [
+            { name: "Lið 1 — Ryggurin", phone: "", role: "Leitari" }
+          ]
+        }
+      ];
+    }
+
+    let rosters = loadSavedRosters();
+    let activeRosterId = rosters[0] ? rosters[0].id : "";
+
+    function saveRostersToStorage() {
+      try {
+        localStorage.setItem(ROSTER_STORAGE_KEY, JSON.stringify(rosters));
+      } catch (err) {
+        console.error("Kundi ikki goyma listar lokalt:", err);
+      }
+    }
+
+    function getActiveRoster() {
+      return rosters.find(r => r.id === activeRosterId) || rosters[0] || null;
+    }
+
+    function renderRosterUI() {
+      const sel = document.getElementById("savedRosterSelect");
+      const titleInput = document.getElementById("rosterTitleInput");
+      const preview = document.getElementById("rosterMembersPreview");
+
+      sel.innerHTML = "";
+      rosters.forEach((r) => {
+        const opt = document.createElement("option");
+        opt.value = r.id;
+        opt.textContent = r.name + " (" + (r.members || []).length + ")";
+        sel.appendChild(opt);
+      });
+
+      const current = getActiveRoster();
+      if (!current) {
+        titleInput.value = "";
+        preview.innerHTML = '<span class="helper-text">Eingin listi valdur.</span>';
+        return;
+      }
+
+      activeRosterId = current.id;
+      sel.value = current.id;
+      if (document.activeElement !== titleInput) {
+        titleInput.value = current.name;
+      }
+
+      const members = current.members || [];
+      if (!members.length) {
+        preview.innerHTML = '<span class="helper-text">Hesin listi hevur eingi fólk enn. Legg navn og tlf. inn omanfyri.</span>';
+        return;
+      }
+
+      preview.innerHTML = "";
+      members.forEach((m, idx) => {
+        const row = document.createElement("div");
+        row.className = "roster-row";
+        row.innerHTML =
+          '<div><strong>' + escapeHtml(m.name) + '</strong> · <span style="color:var(--muted);">' + escapeHtml(m.role || "Leitari") + (m.phone ? " · " + escapeHtml(m.phone) : "") + '</span></div>' +
+          '<button class="small-btn btn-red" data-rm-roster="' + idx + '" title="Strika úr lista">×</button>';
+
+        row.querySelector("[data-rm-roster]").addEventListener("click", () => {
+          current.members.splice(idx, 1);
+          saveRostersToStorage();
+          renderRosterUI();
+        });
+        preview.appendChild(row);
+      });
+    }
+
+    document.getElementById("savedRosterSelect").addEventListener("change", (e) => {
+      activeRosterId = e.target.value;
+      const r = getActiveRoster();
+      if (r) document.getElementById("rosterTitleInput").value = r.name;
+      renderRosterUI();
+    });
+
+    document.getElementById("rosterTitleInput").addEventListener("input", (e) => {
+      const r = getActiveRoster();
+      if (!r) return;
+      r.name = e.target.value;
+      saveRostersToStorage();
+      const sel = document.getElementById("savedRosterSelect");
+      const opt = sel.querySelector('option[value="' + r.id + '"]');
+      if (opt) opt.textContent = (r.name || "Nýggjur listi") + " (" + (r.members || []).length + ")";
+    });
+
+    document.getElementById("newRosterBtn").addEventListener("click", () => {
+      const name = prompt("Navn á nýggja listanum (t.d. Sjúkralið Vágar):");
+      if (name === null) return;
+      const cleanName = name.trim() || ("Listi " + (rosters.length + 1));
+      const newList = {
+        id: "listi-" + Date.now(),
+        name: cleanName,
+        members: []
+      };
+      rosters.push(newList);
+      activeRosterId = newList.id;
+      saveRostersToStorage();
+      renderRosterUI();
+    });
+
+    document.getElementById("deleteRosterBtn").addEventListener("click", () => {
+      const r = getActiveRoster();
+      if (!r) return;
+      if (!confirm('Strika listan "' + r.name + '"?')) return;
+      rosters = rosters.filter(item => item.id !== r.id);
+      if (!rosters.length) {
+        rosters.push({ id: "listi-" + Date.now(), name: "Fasti listin", members: [] });
+      }
+      activeRosterId = rosters[0].id;
+      saveRostersToStorage();
+      renderRosterUI();
+    });
+
+    document.getElementById("addToRosterBtn").addEventListener("click", () => {
+      const r = getActiveRoster();
+      if (!r) return;
+      const nameEl = document.getElementById("rosterPersonName");
+      const phoneEl = document.getElementById("rosterPersonPhone");
+      const roleEl = document.getElementById("rosterPersonRole");
+
+      const phone = normalizePhone(phoneEl.value);
+      const name = nameEl.value.trim() || (phone ? phone : "");
+      if (!name) {
+        return alert("Skriva navn ella telefonnummar at leggja í listan.");
+      }
+
+      r.members = r.members || [];
+      r.members.push({
+        name,
+        phone,
+        role: roleEl.value || "Leitari"
+      });
+
+      nameEl.value = "";
+      phoneEl.value = "";
+      saveRostersToStorage();
+      renderRosterUI();
+    });
+
+    document.getElementById("loadRosterIntoRoomBtn").addEventListener("click", () => {
+      const r = getActiveRoster();
+      if (!r || !r.members || !r.members.length) {
+        return alert("Hesin listi hevur eingi fólk at seta inn.");
+      }
+
+      let addedCount = 0;
+      r.members.forEach((m, idx) => {
+        const normP = normalizePhone(m.phone);
+        const alreadyExists = state.teams.some(t =>
+          (normP && normalizePhone(t.phone) === normP) ||
+          (!normP && t.name.toLowerCase() === String(m.name).toLowerCase())
+        );
+        if (alreadyExists) return;
+
+        const hasPhone = Boolean(normP);
+        state.teams.push({
+          id: "lid-" + Date.now() + "-" + idx,
+          name: m.name,
+          phone: normP,
+          role: m.role || "Leitari",
+          color: COLOR_PALETTE[(state.teams.length + idx) % COLOR_PALETTE.length],
+          approved: !hasPhone,
+          trail: []
+        });
+        addedCount += 1;
+      });
+
+      if (addedCount > 0) {
+        persistState(false);
+        alert(addedCount + ' fólk/lið frá "' + r.name + '" eru nú sett inn í kotuna ' + roomCode + '.');
+      } else {
+        alert("Øll fólkini á hesum listanum eru longu í kotuni.");
+      }
+    });
+
     function createDefaultTeams() {
       return [
         {
@@ -569,7 +819,7 @@
 
     function isRecentlyActive(ts) {
       if (!ts) return false;
-      return (Date.now() - ts) < 120000; // virkin innan seinastu 2 min
+      return (Date.now() - ts) < 120000;
     }
 
     async function initFirebase() {
@@ -1146,6 +1396,7 @@
       }
     });
 
+    renderRosterUI();
     renderAll();
     initFirebase();
   </script>
