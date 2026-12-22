@@ -492,6 +492,7 @@
           </select>
           <button id="newRosterBtn" class="btn-blue small-btn">Nýggjur listi</button>
           <button id="deleteRosterBtn" class="btn-red small-btn">Strika</button>
+          <button id="resetRostersBtn" class="small-btn" title="Set standardlistar inn aftur">Standard</button>
         </div>
         <div class="form-row">
           <input id="rosterTitleInput" type="text" placeholder="Listanavn (t.d. Sjúkralið Vágar)" />
@@ -706,24 +707,58 @@
       document.getElementById("accessLockOverlay").style.display = "flex";
     });
 
+    // Standard fólkalistar (altíð tøkir at velja úr)
+    const DEFAULT_ROSTERS = [
+      {
+        id: "std-vagar-1",
+        name: "Vágar — Høvuðslið",
+        members: [
+          { name: "Lið 1 — Ryggurin", phone: "", role: "Liðleiðari" },
+          { name: "Leitari 1", phone: "+298210001", role: "Leitari" },
+          { name: "Leitari 2", phone: "+298210002", role: "Leitari" },
+          { name: "Leitari 3", phone: "+298210003", role: "Leitari" }
+        ]
+      },
+      {
+        id: "std-sjukralid",
+        name: "Sjúkralið Vágar",
+        members: [
+          { name: "Sjúkralið 1", phone: "+298220001", role: "Sjúkralið" },
+          { name: "Sjúkralið 2", phone: "+298220002", role: "Sjúkralið" },
+          { name: "Lækni / Vakt", phone: "+298220003", role: "Sjúkralið" }
+        ]
+      },
+      {
+        id: "std-hundalid",
+        name: "Hundalið",
+        members: [
+          { name: "Hundaførari 1", phone: "+298230001", role: "Hundalið" },
+          { name: "Hundaførari 2", phone: "+298230002", role: "Hundalið" }
+        ]
+      }
+    ];
+
+    function cloneDefaultRosters() {
+      return JSON.parse(JSON.stringify(DEFAULT_ROSTERS));
+    }
+
     // Goymdir fólkalistar
     function loadSavedRosters() {
+      const defaults = cloneDefaultRosters();
       try {
         const raw = localStorage.getItem(ROSTER_STORAGE_KEY);
         if (raw) {
           const parsed = JSON.parse(raw);
-          if (Array.isArray(parsed) && parsed.length) return parsed;
+          if (Array.isArray(parsed) && parsed.length) {
+            const byId = new Map(parsed.map(r => [r.id, r]));
+            defaults.forEach(def => {
+              if (!byId.has(def.id)) parsed.push(def);
+            });
+            return parsed;
+          }
         }
       } catch {}
-      return [
-        {
-          id: "listi-1",
-          name: "Fasti listin — Vágar",
-          members: [
-            { name: "Lið 1 — Ryggurin", phone: "", role: "Leitari" }
-          ]
-        }
-      ];
+      return defaults;
     }
 
     let rosters = loadSavedRosters();
@@ -822,6 +857,19 @@
       rosters = rosters.filter(item => item.id !== r.id);
       if (!rosters.length) rosters.push({ id: "listi-" + Date.now(), name: "Fasti listin", members: [] });
       activeRosterId = rosters[0].id;
+      saveRostersToStorage();
+      renderRosterUI();
+    });
+
+    document.getElementById("resetRostersBtn").addEventListener("click", () => {
+      if (!confirm("Legg standardlistarnar inn aftur?")) return;
+      const defaults = cloneDefaultRosters();
+      const existingIds = new Set(rosters.map(r => r.id));
+      defaults.forEach(d => {
+        if (!existingIds.has(d.id)) rosters.unshift(d);
+      });
+      if (!rosters.length) rosters = defaults;
+      activeRosterId = defaults[0].id;
       saveRostersToStorage();
       renderRosterUI();
     });
