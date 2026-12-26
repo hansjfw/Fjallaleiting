@@ -30,6 +30,62 @@
       flex-direction: column;
     }
 
+    /* Enkelt-síða til tann, sum er vekk (GPS-hjálp) */
+    #victimMode {
+      display: none;
+      min-height: 100vh;
+      padding: 24px 18px;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      background: radial-gradient(circle at top, #1e293b, #0b1120);
+    }
+
+    .victim-card {
+      width: 100%;
+      max-width: 420px;
+      background: var(--bg-card);
+      border: 2px solid rgba(239, 68, 68, 0.7);
+      border-radius: 18px;
+      padding: 26px 20px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+    }
+
+    .victim-card h1 {
+      font-size: 1.4rem;
+      margin-bottom: 10px;
+      color: #fca5a5;
+    }
+
+    .victim-card p {
+      font-size: 0.98rem;
+      color: #e2e8f0;
+      line-height: 1.5;
+      margin-bottom: 20px;
+    }
+
+    .victim-btn {
+      width: 100%;
+      padding: 18px 16px;
+      font-size: 1.15rem;
+      font-weight: 800;
+      border-radius: 14px;
+      border: none;
+      background: var(--green);
+      color: #052e16;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(16, 185, 129, 0.35);
+    }
+
+    .victim-status {
+      margin-top: 16px;
+      font-size: 0.95rem;
+      color: var(--muted);
+      line-height: 1.45;
+      min-height: 44px;
+    }
+
     /* Kotu-lás (login við kotu) */
     .lock-overlay {
       position: fixed;
@@ -52,24 +108,9 @@
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
     }
 
-    .lock-card h2 {
-      font-size: 1.15rem;
-      margin-bottom: 6px;
-    }
-
-    .lock-card p {
-      font-size: 0.85rem;
-      color: var(--muted);
-      margin-bottom: 14px;
-      line-height: 1.45;
-    }
-
-    .lock-error {
-      color: #fca5a5;
-      font-size: 0.8rem;
-      margin-top: 8px;
-      min-height: 18px;
-    }
+    .lock-card h2 { font-size: 1.15rem; margin-bottom: 6px; }
+    .lock-card p { font-size: 0.85rem; color: var(--muted); margin-bottom: 14px; line-height: 1.45; }
+    .lock-error { color: #fca5a5; font-size: 0.8rem; margin-top: 8px; min-height: 18px; }
 
     header {
       background: var(--bg-card);
@@ -82,41 +123,18 @@
       flex-wrap: wrap;
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
+    .brand { display: flex; align-items: center; gap: 10px; }
     .brand-badge {
-      width: 34px;
-      height: 34px;
-      border-radius: 8px;
+      width: 34px; height: 34px; border-radius: 8px;
       background: rgba(239, 68, 68, 0.16);
       border: 1px solid rgba(239, 68, 68, 0.45);
-      display: grid;
-      place-items: center;
-      font-weight: 700;
-      color: #fca5a5;
+      display: grid; place-items: center;
+      font-weight: 700; color: #fca5a5;
     }
+    .brand h1 { font-size: 0.95rem; letter-spacing: 0.03em; text-transform: uppercase; }
+    .brand p { font-size: 0.75rem; color: var(--muted); }
 
-    .brand h1 {
-      font-size: 0.95rem;
-      letter-spacing: 0.03em;
-      text-transform: uppercase;
-    }
-
-    .brand p {
-      font-size: 0.75rem;
-      color: var(--muted);
-    }
-
-    .room-bar {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
+    .room-bar { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
 
     input, select, button {
       font-family: inherit;
@@ -128,12 +146,7 @@
       padding: 7px 10px;
     }
 
-    button {
-      cursor: pointer;
-      font-weight: 600;
-      transition: opacity 0.15s ease, transform 0.08s ease;
-    }
-
+    button { cursor: pointer; font-weight: 600; transition: opacity 0.15s ease, transform 0.08s ease; }
     button:active { transform: scale(0.98); }
     button:hover { opacity: 0.92; }
 
@@ -143,44 +156,31 @@
     .btn-blue { background: var(--blue); border-color: var(--blue); color: #fff; }
 
     .status-pill {
-      font-size: 0.75rem;
-      padding: 4px 8px;
-      border-radius: 999px;
-      background: var(--bg-panel);
-      border: 1px solid var(--border);
-      color: var(--muted);
+      font-size: 0.75rem; padding: 4px 8px; border-radius: 999px;
+      background: var(--bg-panel); border: 1px solid var(--border); color: var(--muted);
     }
-
     .status-pill.live {
-      color: #6ee7b7;
-      border-color: rgba(16, 185, 129, 0.5);
-      background: rgba(16, 185, 129, 0.12);
+      color: #6ee7b7; border-color: rgba(16, 185, 129, 0.5); background: rgba(16, 185, 129, 0.12);
     }
 
     .coord-strip {
       background: #0f172a;
       border-bottom: 1px solid var(--border);
       padding: 7px 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-      font-size: 0.8rem;
-      color: var(--muted);
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 10px; flex-wrap: wrap;
+      font-size: 0.8rem; color: var(--muted);
     }
-
     .coord-strip strong { color: var(--text); font-variant-numeric: tabular-nums; }
 
     .main-layout {
       display: grid;
-      grid-template-columns: 1fr 355px;
+      grid-template-columns: 1fr 370px;
       gap: 12px;
       padding: 12px 14px;
       flex: 1;
     }
-
-    @media (max-width: 900px) {
+    @media (max-width: 920px) {
       .main-layout { grid-template-columns: 1fr; }
     }
 
@@ -189,16 +189,10 @@
       border: 1px solid var(--border);
       border-radius: 12px;
       overflow: hidden;
-      display: flex;
-      flex-direction: column;
+      display: flex; flex-direction: column;
     }
 
-    #map {
-      width: 100%;
-      height: 56vh;
-      min-height: 360px;
-      background: #162032;
-    }
+    #map { width: 100%; height: 58vh; min-height: 360px; background: #162032; }
 
     .leaflet-tooltip.searcher-label {
       background: rgba(15, 23, 42, 0.92);
@@ -211,26 +205,10 @@
       box-shadow: 0 3px 10px rgba(0, 0, 0, 0.45);
       white-space: nowrap;
     }
+    .leaflet-tooltip.searcher-label::before { display: none; }
 
-    .leaflet-tooltip.searcher-label::before {
-      display: none;
-    }
-
-    .label-dot {
-      display: inline-block;
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      margin-right: 5px;
-      vertical-align: middle;
-    }
-
-    .label-time {
-      font-weight: 400;
-      font-size: 11px;
-      color: #94a3b8;
-      margin-left: 4px;
-    }
+    .label-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 5px; vertical-align: middle; }
+    .label-time { font-weight: 400; font-size: 11px; color: #94a3b8; margin-left: 4px; }
 
     .controls-bar {
       padding: 10px;
@@ -241,11 +219,7 @@
       border-top: 1px solid var(--border);
     }
 
-    .side-panel {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
+    .side-panel { display: flex; flex-direction: column; gap: 12px; }
 
     .panel-box {
       background: var(--bg-card);
@@ -253,32 +227,27 @@
       border-radius: 12px;
       padding: 12px;
     }
-
-    .panel-box.highlight-box {
-      border-color: rgba(16, 185, 129, 0.75);
-      background: linear-gradient(180deg, rgba(16, 185, 129, 0.14), var(--bg-card));
+    .panel-box.sos-box {
+      border-color: rgba(239, 68, 68, 0.7);
+      background: linear-gradient(180deg, rgba(239, 68, 68, 0.14), var(--bg-card));
     }
-
+    .panel-box.track-box {
+      border-color: rgba(16, 185, 129, 0.65);
+      background: linear-gradient(180deg, rgba(16, 185, 129, 0.12), var(--bg-card));
+    }
     .panel-box.roster-box {
       border-color: rgba(59, 130, 246, 0.55);
       background: linear-gradient(180deg, rgba(59, 130, 246, 0.08), var(--bg-card));
     }
-
     .panel-box h2 {
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       text-transform: uppercase;
       letter-spacing: 0.04em;
       color: var(--muted);
       margin-bottom: 8px;
     }
 
-    .form-row {
-      display: flex;
-      gap: 6px;
-      margin-bottom: 8px;
-      flex-wrap: wrap;
-    }
-
+    .form-row { display: flex; gap: 6px; margin-bottom: 8px; flex-wrap: wrap; }
     .form-row input, .form-row select { flex: 1; min-width: 110px; }
 
     .roster-preview {
@@ -287,260 +256,191 @@
       border-radius: 8px;
       padding: 8px 10px;
       margin-bottom: 8px;
-      max-height: 150px;
+      max-height: 165px;
       overflow-y: auto;
       font-size: 0.78rem;
     }
-
     .roster-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-      padding: 4px 0;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 6px; padding: 4px 0;
       border-bottom: 1px solid rgba(51, 65, 85, 0.55);
     }
-
     .roster-row:last-child { border-bottom: none; }
 
-    .team-list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      max-height: 360px;
-      overflow-y: auto;
-    }
-
+    .team-list { display: flex; flex-direction: column; gap: 8px; max-height: 360px; overflow-y: auto; }
     .team-item {
       background: var(--bg-panel);
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 9px 10px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
     }
+    .team-meta { display: flex; align-items: center; gap: 8px; min-width: 0; }
+    .dot { width: 12px; height: 12px; border-radius: 50%; flex-shrink: 0; border: 2px solid #fff; }
+    .team-name { font-weight: 700; font-size: 0.88rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .team-sub { font-size: 0.74rem; color: var(--muted); }
+    .team-actions { display: flex; gap: 4px; flex-shrink: 0; }
 
-    .team-meta {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      min-width: 0;
+    .badge-live {
+      display: inline-block; font-size: 0.68rem; padding: 2px 6px; border-radius: 999px;
+      background: rgba(16, 185, 129, 0.16); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.45);
+      margin-top: 3px;
     }
-
-    .dot {
-      width: 12px;
-      height: 12px;
-      border-radius: 50%;
-      flex-shrink: 0;
-      border: 2px solid #fff;
-    }
-
-    .team-name {
-      font-weight: 700;
-      font-size: 0.88rem;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .team-sub {
-      font-size: 0.74rem;
-      color: var(--muted);
-    }
-
-    .team-actions {
-      display: flex;
-      gap: 4px;
-      flex-shrink: 0;
-    }
-
-    .badge-approved {
-      display: inline-block;
-      font-size: 0.68rem;
-      padding: 2px 6px;
-      border-radius: 999px;
-      background: rgba(16, 185, 129, 0.16);
-      color: #6ee7b7;
-      border: 1px solid rgba(16, 185, 129, 0.45);
+    .badge-sos {
+      display: inline-block; font-size: 0.68rem; padding: 2px 6px; border-radius: 999px;
+      background: rgba(239, 68, 68, 0.22); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.6);
       margin-top: 3px;
     }
 
-    .badge-pending {
-      display: inline-block;
-      font-size: 0.68rem;
-      padding: 2px 6px;
-      border-radius: 999px;
-      background: rgba(245, 158, 11, 0.16);
-      color: #fcd34d;
-      border: 1px solid rgba(245, 158, 11, 0.45);
-      margin-top: 3px;
-    }
-
-    .small-btn {
-      padding: 5px 8px;
-      font-size: 0.74rem;
-    }
-
-    .helper-text {
-      font-size: 0.75rem;
-      color: var(--muted);
-      line-height: 1.4;
-    }
+    .small-btn { padding: 5px 8px; font-size: 0.74rem; }
+    .helper-text { font-size: 0.75rem; color: var(--muted); line-height: 1.4; }
   </style>
 </head>
 <body>
-  <!-- Innritan við kotu fyri øll -->
+  <!-- SERSTØK EINFØLD SÍÐA FYRI TANN, SUM ER VEKK (?mode=sos) -->
+  <div id="victimMode">
+    <div class="victim-card">
+      <h1>Vága Bjargingarfelag — GPS</h1>
+      <p id="victimIntro">
+        Trýst á grøna knøttin niðanfyri fyri at senda tína GPS-knøttstøðu beinleiðis til leitingarliðið.
+      </p>
+      <button id="victimSendBtn" class="victim-btn">Send mína GPS-støðu</button>
+      <div id="victimStatus" class="victim-status"></div>
+    </div>
+  </div>
+
+  <!-- KOTU-LÁS FYRI LEITARLIÐ -->
   <div id="accessLockOverlay" class="lock-overlay">
     <div class="lock-card">
-      <h2>Innritan við kotu</h2>
-      <p id="lockDesc">
-        Skriva leitingarkotuna og atgongukotuna (PIN) inn fyri at lata upp appina.
-      </p>
+      <h2>Innritan til Fjallaleiting</h2>
+      <p>Skriva leitingarkotuna og PIN-kotuna inn fyri at lata kortið og listarnar upp.</p>
       <div class="form-row">
         <input id="lockRoomInput" type="text" placeholder="Kota (t.d. VAGAR-1)" style="text-transform: uppercase;" />
       </div>
       <div class="form-row">
-        <input id="lockCodeInput" type="password" inputmode="numeric" placeholder="Atgongukota (t.d. 4821)" />
+        <input id="lockCodeInput" type="password" inputmode="numeric" placeholder="PIN-kota (standard: 4821)" />
       </div>
-      <button id="unlockBtn" class="btn-green" style="width: 100%; padding: 10px;">Lat upp appina</button>
+      <button id="unlockBtn" class="btn-green" style="width: 100%; padding: 10px;">Lat upp</button>
       <div id="lockError" class="lock-error"></div>
     </div>
   </div>
 
-  <header>
-    <div class="brand">
-      <div class="brand-badge">FJ</div>
+  <div id="mainApp" style="display: flex; flex-direction: column; flex: 1;">
+    <header>
+      <div class="brand">
+        <div class="brand-badge">FJ</div>
+        <div>
+          <h1>Fjallaleiting</h1>
+          <p id="modeLabel">Knýtir í Firestore...</p>
+        </div>
+      </div>
+
+      <div class="room-bar">
+        <input id="roomCodeInput" type="text" placeholder="Kota" style="width: 118px; text-transform: uppercase;" />
+        <input id="roomPinInput" type="text" inputmode="numeric" placeholder="PIN" style="width: 72px;" title="PIN-kota" />
+        <button id="joinRoomBtn" class="btn-blue">Far inn</button>
+        <button id="newRoomBtn" class="btn-green">Nýggj kota</button>
+        <button id="lockNowBtn" class="btn-amber">Læs</button>
+        <span id="connStatus" class="status-pill">Knýtir í...</span>
+      </div>
+    </header>
+
+    <div class="coord-strip">
       <div>
-        <h1>Fjallaleiting</h1>
-        <p id="modeLabel">Knýtir í Firestore...</p>
+        Øki:
+        <select id="areaSelect">
+          <option value="62.0448,-7.1935,12">Vágar (Sørvágur / Miðvágur)</option>
+          <option value="62.3005,-7.0338,13">Slættaratindur</option>
+          <option value="62.3136,-6.4472,13">Árnafjall</option>
+          <option value="62.0625,-7.0011,13">Skælingsfjall</option>
+        </select>
       </div>
+      <div>Kort: <strong id="mapLayerLabel">Myndakort</strong></div>
+      <div>GPS: <strong id="gpsReadout">62.0448°N, 7.1935°W</strong></div>
+      <div>Á korti: <strong id="activeOnMapReadout">0</strong> / <strong id="teamCountReadout">0</strong> · Slóðpunkt: <strong id="pointCountReadout">0</strong></div>
     </div>
 
-    <div class="room-bar">
-      <input id="roomCodeInput" type="text" placeholder="Kota (t.d. VAGAR-1)" style="width: 130px; text-transform: uppercase;" />
-      <input id="roomPinInput" type="text" inputmode="numeric" placeholder="PIN-kota" style="width: 85px;" title="Kota fyri kotuna" />
-      <button id="joinRoomBtn" class="btn-blue">Far inn</button>
-      <button id="newRoomBtn" class="btn-green">Nýggj kota</button>
-      <button id="copyLinkBtn">Avrita leinkju</button>
-      <button id="lockNowBtn" class="btn-amber">Læs</button>
-      <span id="connStatus" class="status-pill">Knýtir í...</span>
-    </div>
-  </header>
-
-  <div class="coord-strip">
-    <div>
-      Øki:
-      <select id="areaSelect">
-        <option value="62.0448,-7.1935,12">Vágar (Sørvágur / Miðvágur)</option>
-        <option value="62.3005,-7.0338,13">Slættaratindur</option>
-        <option value="62.3136,-6.4472,13">Árnafjall</option>
-        <option value="62.0625,-7.0011,13">Skælingsfjall</option>
-      </select>
-    </div>
-    <div>Kort: <strong id="mapLayerLabel">Myndakort</strong></div>
-    <div>GPS: <strong id="gpsReadout">62.0448°N, 7.1935°W</strong></div>
-    <div>Inni á korti: <strong id="activeOnMapReadout">0</strong> / <strong id="teamCountReadout">0</strong> · Punkt: <strong id="pointCountReadout">0</strong></div>
-  </div>
-
-  <div class="main-layout">
-    <div class="map-card">
-      <div id="map"></div>
-      <div class="controls-bar">
-        <button id="switchMapBtn" class="btn-blue">Skift kortlag</button>
-        <button id="fitAllBtn" class="btn-blue">Vís øll á korti</button>
-        <button id="myPosBtn" class="btn-amber">Eg eri á staðnum</button>
-        <button id="liveGpsBtn" class="btn-green">Livandi GPS: FRÁ</button>
-        <button id="simStepBtn" class="btn-blue">Nýtt GPS-punkt</button>
-        <button id="simToggleBtn">Simulera gongu</button>
-        <button id="toggleTrailsBtn">Fjal / Vís spor</button>
-        <button id="toggleLabelsBtn">Fjal / Vís nøvn</button>
-        <button id="clearTrailsBtn" class="btn-red">Strika spor</button>
-        <button id="exportGpxBtn">Flyt út GPX</button>
+    <div class="main-layout">
+      <div class="map-card">
+        <div id="map"></div>
+        <div class="controls-bar">
+          <button id="switchMapBtn" class="btn-blue">Skift kortlag</button>
+          <button id="fitAllBtn" class="btn-blue">Vís øll á korti</button>
+          <button id="myPosBtn" class="btn-amber">Send eitt GPS-punkt</button>
+          <button id="liveGpsBtn" class="btn-green">Livandi sporing: FRÁ</button>
+          <button id="toggleTrailsBtn">Fjal / Vís slóðir</button>
+          <button id="toggleLabelsBtn">Fjal / Vís nøvn</button>
+          <button id="clearTrailsBtn" class="btn-red">Strika spor</button>
+          <button id="exportGpxBtn">Flyt út GPX</button>
+        </div>
       </div>
-    </div>
 
-    <div class="side-panel">
-      <!-- 1. Snar-góðkenning (serliga tá viðkomandi kemur beinleiðis frá SMS-leinkju) -->
-      <div class="panel-box highlight-box">
-        <h2>Góðkenn og deil GPS</h2>
-        <p id="joinStatusText" class="helper-text" style="margin-bottom: 8px;">
-          Vel títt telefonnummar (ella trýst á SMS-leinkjuna) og trýst á knøttin fyri at deila GPS.
-        </p>
-        <div class="form-row">
-          <select id="pendingPhoneSelect">
-            <option value="">-- Vel títt telefonnummar --</option>
-          </select>
+      <div class="side-panel">
+        <!-- 1. SEND GPS-LEINKJU TIL TANN, SUM ER VEKK -->
+        <div class="panel-box sos-box">
+          <h2>1. Send GPS-leinkju til saknaða</h2>
+          <p class="helper-text" style="margin-bottom: 8px;">
+            Viðkomandi fær ein einfaldan skíggja við bara einum stórum grønum knøtti — einki login, eingin kort-leiting.
+          </p>
+          <div class="form-row">
+            <input id="sosNameInput" type="text" placeholder="Navn (t.d. Saknaður)" value="Saknaður" />
+            <input id="sosPhoneInput" type="tel" placeholder="Telefonnummar (t.d. 212345)" />
+          </div>
+          <div class="form-row" style="margin-bottom: 0;">
+            <button id="sendSosSmsBtn" class="btn-red" style="flex: 1;">Send SMS-leinkju</button>
+            <button id="copySosLinkBtn" class="btn-amber">Avrita leinkju</button>
+          </div>
         </div>
-        <div class="form-row">
-          <input id="selfPhoneInput" type="tel" placeholder="Ella skriva tlf. (t.d. 123456)" />
-        </div>
-        <div class="form-row" style="margin-bottom: 0;">
-          <button id="approveAndShareBtn" class="btn-green" style="width: 100%; padding: 11px; font-size: 0.95rem;">
-            Góðkenn og deil GPS
+
+        <!-- 2. SPORING AV LEITARA (so tú altíð sporar títt egna navn) -->
+        <div class="panel-box track-box">
+          <h2>2. Vel teg sjálva(n) til sporing</h2>
+          <p id="myTrackStatus" class="helper-text" style="margin-bottom: 8px;">
+            Vel títt navn á listanum, áðrenn tú byrjar at ganga, so tín slóð liggur rætt.
+          </p>
+          <div class="form-row">
+            <select id="mySearcherSelect">
+              <option value="">-- Vel títt navn --</option>
+            </select>
+          </div>
+          <button id="startMyTrackBtn" class="btn-green" style="width: 100%; padding: 10px;">
+            Byrja livandi sporing á mínum navni
           </button>
         </div>
-      </div>
 
-      <!-- 2. Goymdir fólkalistar -->
-      <div class="panel-box roster-box">
-        <h2>Goymdir fólkalistar</h2>
-        <div class="form-row">
-          <select id="savedRosterSelect">
-            <option value="">-- Vel goymdan lista --</option>
-          </select>
-          <button id="newRosterBtn" class="btn-blue small-btn">Nýggjur listi</button>
-          <button id="deleteRosterBtn" class="btn-red small-btn">Strika</button>
-          <button id="resetRostersBtn" class="small-btn" title="Set standardlistar inn aftur">Standard</button>
+        <!-- 3. GOYMDIR FÓLKALISTAR -->
+        <div class="panel-box roster-box">
+          <h2>3. Fólkalistar (vel og goym)</h2>
+          <div class="form-row">
+            <select id="savedRosterSelect"></select>
+            <button id="newRosterBtn" class="btn-blue small-btn">Nýggjur</button>
+            <button id="deleteRosterBtn" class="btn-red small-btn">Strika</button>
+          </div>
+          <div class="form-row">
+            <input id="rosterTitleInput" type="text" placeholder="Navn á lista" />
+          </div>
+          <div class="form-row">
+            <input id="rosterPersonName" type="text" placeholder="Navn" />
+            <input id="rosterPersonPhone" type="tel" placeholder="Tlf." />
+            <select id="rosterPersonRole">
+              <option value="Leitari">Leitari</option>
+              <option value="Liðleiðari">Liðleiðari</option>
+              <option value="Hundalið">Hundalið</option>
+              <option value="Sjúkralið">Sjúkralið</option>
+            </select>
+            <button id="addToRosterBtn" class="btn-green small-btn">+ Í lista</button>
+          </div>
+          <div id="rosterMembersPreview" class="roster-preview"></div>
+          <button id="loadRosterIntoRoomBtn" class="btn-blue" style="width: 100%;">
+            Set allan listan inn í leitingina
+          </button>
         </div>
-        <div class="form-row">
-          <input id="rosterTitleInput" type="text" placeholder="Listanavn (t.d. Sjúkralið Vágar)" />
-        </div>
-        <div class="form-row">
-          <input id="rosterPersonName" type="text" placeholder="Navn" />
-          <input id="rosterPersonPhone" type="tel" placeholder="Tlf. (t.d. 123456)" />
-          <select id="rosterPersonRole">
-            <option value="Leitari">Leitari</option>
-            <option value="Liðleiðari">Liðleiðari</option>
-            <option value="Hundalið">Hundalið</option>
-            <option value="Sjúkralið">Sjúkralið</option>
-          </select>
-          <button id="addToRosterBtn" class="btn-green small-btn">+ Í lista</button>
-        </div>
-        <div id="rosterMembersPreview" class="roster-preview"></div>
-        <button id="loadRosterIntoRoomBtn" class="btn-blue" style="width: 100%;">
-          Set allan listan inn í kotuna
-        </button>
-      </div>
 
-      <!-- 3. Legg einstakan leitara afturat -->
-      <div class="panel-box">
-        <h2>Legg leitara / saknaðan afturat</h2>
-        <div class="form-row">
-          <input id="newMemberName" type="text" placeholder="Navn (t.d. Jógvan)" />
-          <input id="newMemberPhone" type="tel" placeholder="Tlf. (t.d. 123456)" />
+        <!-- 4. LEITARAR OG SLÓÐIR -->
+        <div class="panel-box">
+          <h2>4. Fólk á kortinum og slóðir</h2>
+          <div id="teamList" class="team-list"></div>
         </div>
-        <div class="form-row">
-          <select id="newMemberRole">
-            <option value="Leitari">Leitari</option>
-            <option value="Saknaður">Saknaður</option>
-            <option value="Liðleiðari">Liðleiðari</option>
-            <option value="Hundalið">Hundalið</option>
-            <option value="Sjúkralið">Sjúkralið</option>
-          </select>
-          <input id="newMemberColor" type="color" value="#38bdf8" style="width: 48px; padding: 3px; flex: 0 0 48px;" />
-          <button id="addMemberBtn" class="btn-blue">Legg afturat</button>
-        </div>
-        <p class="helper-text">
-          Trýst á <strong>SMS</strong> við síðuna av navninum fyri at senda eina beinleiðis góðkenningarleinkju.
-        </p>
-      </div>
-
-      <!-- 4. Listi yvir lið og leitarar -->
-      <div class="panel-box">
-        <h2>Leitarlið og gingin spor</h2>
-        <div id="teamList" class="team-list"></div>
       </div>
     </div>
   </div>
@@ -556,777 +456,56 @@
       measurementId: "G-X7EFFELF9H"
     };
 
-    const ROSTER_STORAGE_KEY = "fjallaleiting_saved_rosters_v1";
+    const ROSTER_STORAGE_KEY = "fjallaleiting_rosters_v2";
     const PIN_STORAGE_PREFIX = "fjallaleiting_pin_";
     const DEFAULT_PIN = "4821";
-    const COLOR_PALETTE = ["#38bdf8", "#f97316", "#a855f7", "#eab308", "#ec4899", "#14b8a6", "#ef4444"];
+    const COLOR_PALETTE = ["#38bdf8", "#f97316", "#a855f7", "#eab308", "#ec4899", "#14b8a6", "#10b981"];
 
-    const map = L.map("map").setView([62.0448, -7.1935], 12);
-
-    const esriImagery = L.tileLayer(
-      "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
-      { attribution: "Leaflet | Esri", maxZoom: 18 }
-    );
-
-    const osmStandard = L.tileLayer(
-      "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
-      { attribution: "&copy; OpenStreetMap", maxZoom: 19 }
-    );
-
-    const topoMap = L.tileLayer(
-      "https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png",
-      { attribution: "&copy; OpenTopoMap", maxZoom: 17 }
-    );
-
-    const baseLayers = [
-      { name: "Myndakort", layer: esriImagery },
-      { name: "OpenStreetMap", layer: osmStandard },
-      { name: "Fjallakort", layer: topoMap }
-    ];
-
-    let activeLayerIndex = 0;
-    baseLayers[0].layer.addTo(map);
-
-    L.control.layers({
-      "Myndakort (Esri)": esriImagery,
-      "OpenStreetMap": osmStandard,
-      "Fjallakort (Topo)": topoMap
-    }).addTo(map);
-
-    function applyBaseLayer(idx) {
-      activeLayerIndex = ((idx % baseLayers.length) + baseLayers.length) % baseLayers.length;
-      baseLayers.forEach((b, i) => {
-        if (i === activeLayerIndex) {
-          if (!map.hasLayer(b.layer)) b.layer.addTo(map);
-        } else if (map.hasLayer(b.layer)) {
-          map.removeLayer(b.layer);
-        }
-      });
-      document.getElementById("mapLayerLabel").textContent = baseLayers[activeLayerIndex].name;
-      setTimeout(() => map.invalidateSize(), 100);
-    }
-
-    map.on("baselayerchange", (e) => {
-      const found = baseLayers.findIndex(b => b.layer === e.layer);
-      if (found !== -1) {
-        activeLayerIndex = found;
-        document.getElementById("mapLayerLabel").textContent = baseLayers[found].name;
-      }
-    });
-
-    setTimeout(() => map.invalidateSize(), 250);
-    window.addEventListener("resize", () => map.invalidateSize());
-
-    const params = new URLSearchParams(location.search);
-    let roomCode = (params.get("room") || "VAGAR-1").toUpperCase();
-    const urlPhoneParam = params.get("phone") || "";
-    const urlPinParam = params.get("code") || "";
-    const urlAutoApprove = params.get("approve") === "1";
-
-    function getStoredPinForRoom(code) {
-      try {
-        return localStorage.getItem(PIN_STORAGE_PREFIX + code) || DEFAULT_PIN;
-      } catch {
-        return DEFAULT_PIN;
-      }
-    }
-
-    function setStoredPinForRoom(code, pin) {
-      try {
-        localStorage.setItem(PIN_STORAGE_PREFIX + code, String(pin || DEFAULT_PIN).trim());
-      } catch {}
-    }
-
-    let roomPin = urlPinParam || getStoredPinForRoom(roomCode);
-    let isUnlocked = false;
-
-    document.getElementById("roomCodeInput").value = roomCode;
-    document.getElementById("roomPinInput").value = roomPin;
-    document.getElementById("lockRoomInput").value = roomCode;
-
-    function normalizePhone(raw) {
-      let cleaned = String(raw || "").replace(/[^0-9+]/g, "");
-      if (!cleaned) return "";
-      if (cleaned.startsWith("00")) {
-        cleaned = "+" + cleaned.slice(2);
-      } else if (!cleaned.startsWith("+")) {
-        if (cleaned.length === 6) {
-          cleaned = "+298" + cleaned;
-        } else {
-          cleaned = "+" + cleaned;
-        }
-      }
-      return cleaned;
-    }
-
-    if (urlPhoneParam) {
-      document.getElementById("selfPhoneInput").value = normalizePhone(urlPhoneParam);
-    }
-
-    function unlockApp(enteredRoom, enteredPin) {
-      const code = (enteredRoom || roomCode).trim().toUpperCase();
-      const pin = (enteredPin || "").trim();
-      const expectedPin = roomPin || getStoredPinForRoom(code);
-
-      if (!pin || pin !== expectedPin) {
-        document.getElementById("lockError").textContent =
-          "Skeiv kotu. (Standard-kota fyri nýggja kotu er " + expectedPin + ".)";
-        return false;
-      }
-
-      roomCode = code;
-      roomPin = pin;
-      setStoredPinForRoom(roomCode, roomPin);
-      document.getElementById("roomCodeInput").value = roomCode;
-      document.getElementById("roomPinInput").value = roomPin;
-      document.getElementById("lockError").textContent = "";
-      document.getElementById("accessLockOverlay").style.display = "none";
-      isUnlocked = true;
-      setTimeout(() => map.invalidateSize(), 120);
-      subscribeToRoom(roomCode);
-      return true;
-    }
-
-    document.getElementById("unlockBtn").addEventListener("click", () => {
-      const r = document.getElementById("lockRoomInput").value;
-      const p = document.getElementById("lockCodeInput").value;
-      unlockApp(r, p);
-    });
-
-    document.getElementById("lockCodeInput").addEventListener("keydown", (e) => {
-      if (e.key === "Enter") {
-        unlockApp(document.getElementById("lockRoomInput").value, e.target.value);
-      }
-    });
-
-    document.getElementById("lockNowBtn").addEventListener("click", () => {
-      isUnlocked = false;
-      document.getElementById("lockRoomInput").value = roomCode;
-      document.getElementById("lockCodeInput").value = "";
-      document.getElementById("lockError").textContent = "";
-      document.getElementById("accessLockOverlay").style.display = "flex";
-    });
-
-    // Standard fólkalistar (altíð tøkir at velja úr)
+    // Standardlistar (altíð tøkir at velja úr)
     const DEFAULT_ROSTERS = [
       {
-        id: "std-vagar-1",
-        name: "Vágar — Høvuðslið",
+        id: "std-vagar",
+        name: "Vágar — Leitarar",
         members: [
-          { name: "Lið 1 — Ryggurin", phone: "", role: "Liðleiðari" },
-          { name: "Leitari 1", phone: "+298210001", role: "Leitari" },
-          { name: "Leitari 2", phone: "+298210002", role: "Leitari" },
-          { name: "Leitari 3", phone: "+298210003", role: "Leitari" }
+          { name: "Lið 1 — Leiðari", phone: "", role: "Liðleiðari" },
+          { name: "Leitari 1", phone: "", role: "Leitari" },
+          { name: "Leitari 2", phone: "", role: "Leitari" },
+          { name: "Leitari 3", phone: "", role: "Leitari" }
         ]
       },
       {
         id: "std-sjukralid",
-        name: "Sjúkralið Vágar",
+        name: "Sjúkralið",
         members: [
-          { name: "Sjúkralið 1", phone: "+298220001", role: "Sjúkralið" },
-          { name: "Sjúkralið 2", phone: "+298220002", role: "Sjúkralið" },
-          { name: "Lækni / Vakt", phone: "+298220003", role: "Sjúkralið" }
+          { name: "Sjúkralið 1", phone: "", role: "Sjúkralið" },
+          { name: "Sjúkralið 2", phone: "", role: "Sjúkralið" }
         ]
       },
       {
         id: "std-hundalid",
         name: "Hundalið",
         members: [
-          { name: "Hundaførari 1", phone: "+298230001", role: "Hundalið" },
-          { name: "Hundaførari 2", phone: "+298230002", role: "Hundalið" }
+          { name: "Hundaførari 1", phone: "", role: "Hundalið" },
+          { name: "Hundaførari 2", phone: "", role: "Hundalið" }
         ]
       }
     ];
 
-    function cloneDefaultRosters() {
-      return JSON.parse(JSON.stringify(DEFAULT_ROSTERS));
-    }
+    const params = new URLSearchParams(location.search);
+    const isVictimMode = params.get("mode") === "sos";
+    let roomCode = (params.get("room") || "VAGAR-1").toUpperCase();
+    const urlPinParam = params.get("code") || "";
+    const urlPhoneParam = params.get("phone") || "";
+    const urlNameParam = params.get("name") || "Saknaður";
 
-    // Goymdir fólkalistar
-    function loadSavedRosters() {
-      const defaults = cloneDefaultRosters();
-      try {
-        const raw = localStorage.getItem(ROSTER_STORAGE_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          if (Array.isArray(parsed) && parsed.length) {
-            const byId = new Map(parsed.map(r => [r.id, r]));
-            defaults.forEach(def => {
-              if (!byId.has(def.id)) parsed.push(def);
-            });
-            return parsed;
-          }
-        }
-      } catch {}
-      return defaults;
-    }
-
-    let rosters = loadSavedRosters();
-    let activeRosterId = rosters[0] ? rosters[0].id : "";
-
-    function saveRostersToStorage() {
-      try {
-        localStorage.setItem(ROSTER_STORAGE_KEY, JSON.stringify(rosters));
-      } catch {}
-    }
-
-    function getActiveRoster() {
-      return rosters.find(r => r.id === activeRosterId) || rosters[0] || null;
-    }
-
-    function renderRosterUI() {
-      const sel = document.getElementById("savedRosterSelect");
-      const titleInput = document.getElementById("rosterTitleInput");
-      const preview = document.getElementById("rosterMembersPreview");
-
-      sel.innerHTML = "";
-      rosters.forEach((r) => {
-        const opt = document.createElement("option");
-        opt.value = r.id;
-        opt.textContent = r.name + " (" + (r.members || []).length + ")";
-        sel.appendChild(opt);
-      });
-
-      const current = getActiveRoster();
-      if (!current) {
-        titleInput.value = "";
-        preview.innerHTML = '<span class="helper-text">Eingin listi valdur.</span>';
-        return;
+    function normalizePhone(raw) {
+      let cleaned = String(raw || "").replace(/[^0-9+]/g, "");
+      if (!cleaned) return "";
+      if (cleaned.startsWith("00")) cleaned = "+" + cleaned.slice(2);
+      else if (!cleaned.startsWith("+")) {
+        cleaned = cleaned.length === 6 ? "+298" + cleaned : "+" + cleaned;
       }
-
-      activeRosterId = current.id;
-      sel.value = current.id;
-      if (document.activeElement !== titleInput) {
-        titleInput.value = current.name;
-      }
-
-      const members = current.members || [];
-      if (!members.length) {
-        preview.innerHTML = '<span class="helper-text">Hesin listi hevur eingi fólk enn.</span>';
-        return;
-      }
-
-      preview.innerHTML = "";
-      members.forEach((m, idx) => {
-        const row = document.createElement("div");
-        row.className = "roster-row";
-        row.innerHTML =
-          '<div><strong>' + escapeHtml(m.name) + '</strong> · <span style="color:var(--muted);">' + escapeHtml(m.role || "Leitari") + (m.phone ? " · " + escapeHtml(m.phone) : "") + '</span></div>' +
-          '<button class="small-btn btn-red" data-rm-roster="' + idx + '" title="Strika úr lista">×</button>';
-        row.querySelector("[data-rm-roster]").addEventListener("click", () => {
-          current.members.splice(idx, 1);
-          saveRostersToStorage();
-          renderRosterUI();
-        });
-        preview.appendChild(row);
-      });
-    }
-
-    document.getElementById("savedRosterSelect").addEventListener("change", (e) => {
-      activeRosterId = e.target.value;
-      const r = getActiveRoster();
-      if (r) document.getElementById("rosterTitleInput").value = r.name;
-      renderRosterUI();
-    });
-
-    document.getElementById("rosterTitleInput").addEventListener("input", (e) => {
-      const r = getActiveRoster();
-      if (!r) return;
-      r.name = e.target.value;
-      saveRostersToStorage();
-      const sel = document.getElementById("savedRosterSelect");
-      const opt = sel.querySelector('option[value="' + r.id + '"]');
-      if (opt) opt.textContent = (r.name || "Nýggjur listi") + " (" + (r.members || []).length + ")";
-    });
-
-    document.getElementById("newRosterBtn").addEventListener("click", () => {
-      const name = prompt("Navn á nýggja listanum (t.d. Sjúkralið Vágar):");
-      if (name === null) return;
-      const cleanName = name.trim() || ("Listi " + (rosters.length + 1));
-      const newList = { id: "listi-" + Date.now(), name: cleanName, members: [] };
-      rosters.push(newList);
-      activeRosterId = newList.id;
-      saveRostersToStorage();
-      renderRosterUI();
-    });
-
-    document.getElementById("deleteRosterBtn").addEventListener("click", () => {
-      const r = getActiveRoster();
-      if (!r) return;
-      if (!confirm('Strika listan "' + r.name + '"?')) return;
-      rosters = rosters.filter(item => item.id !== r.id);
-      if (!rosters.length) rosters.push({ id: "listi-" + Date.now(), name: "Fasti listin", members: [] });
-      activeRosterId = rosters[0].id;
-      saveRostersToStorage();
-      renderRosterUI();
-    });
-
-    document.getElementById("resetRostersBtn").addEventListener("click", () => {
-      if (!confirm("Legg standardlistarnar inn aftur?")) return;
-      const defaults = cloneDefaultRosters();
-      const existingIds = new Set(rosters.map(r => r.id));
-      defaults.forEach(d => {
-        if (!existingIds.has(d.id)) rosters.unshift(d);
-      });
-      if (!rosters.length) rosters = defaults;
-      activeRosterId = defaults[0].id;
-      saveRostersToStorage();
-      renderRosterUI();
-    });
-
-    document.getElementById("addToRosterBtn").addEventListener("click", () => {
-      const r = getActiveRoster();
-      if (!r) return;
-      const nameEl = document.getElementById("rosterPersonName");
-      const phoneEl = document.getElementById("rosterPersonPhone");
-      const roleEl = document.getElementById("rosterPersonRole");
-
-      const phone = normalizePhone(phoneEl.value);
-      const name = nameEl.value.trim() || phone;
-      if (!name) return alert("Skriva navn ella telefonnummar.");
-
-      r.members = r.members || [];
-      r.members.push({ name, phone, role: roleEl.value || "Leitari" });
-      nameEl.value = "";
-      phoneEl.value = "";
-      saveRostersToStorage();
-      renderRosterUI();
-    });
-
-    document.getElementById("loadRosterIntoRoomBtn").addEventListener("click", () => {
-      const r = getActiveRoster();
-      if (!r || !r.members || !r.members.length) return alert("Hesin listi hevur eingi fólk.");
-      let addedCount = 0;
-      r.members.forEach((m, idx) => {
-        const normP = normalizePhone(m.phone);
-        const alreadyExists = state.teams.some(t =>
-          (normP && normalizePhone(t.phone) === normP) ||
-          (!normP && t.name.toLowerCase() === String(m.name).toLowerCase())
-        );
-        if (alreadyExists) return;
-        const hasPhone = Boolean(normP);
-        state.teams.push({
-          id: "lid-" + Date.now() + "-" + idx,
-          name: m.name,
-          phone: normP,
-          role: m.role || "Leitari",
-          color: COLOR_PALETTE[(state.teams.length + idx) % COLOR_PALETTE.length],
-          approved: !hasPhone,
-          trail: []
-        });
-        addedCount += 1;
-      });
-      if (addedCount > 0) {
-        persistState(false);
-        alert(addedCount + " fólk sett inn í kotuna " + roomCode + ".");
-      } else {
-        alert("Øll fólkini á listanum eru longu í kotuni.");
-      }
-    });
-
-    function createDefaultTeams() {
-      return [
-        {
-          id: "lid-1",
-          name: "Lið 1 — Ryggurin",
-          phone: "",
-          role: "Leitari",
-          color: "#38bdf8",
-          approved: true,
-          trail: []
-        }
-      ];
-    }
-
-    let state = { teams: createDefaultTeams() };
-    let selectedTeamId = "lid-1";
-    let showTrails = true;
-    let showNameLabels = true;
-    let simTimer = null;
-    let watchId = null;
-    let db = null;
-    let auth = null;
-    let unsubscribeDoc = null;
-    let fsDeleteDoc = null;
-    let didAutoApproveFromUrl = false;
-
-    const layersByTeam = new Map();
-
-    function distanceMeters(lat1, lon1, lat2, lon2) {
-      const R = 6371000;
-      const toRad = (deg) => (deg * Math.PI) / 180;
-      const dLat = toRad(lat2 - lat1);
-      const dLon = toRad(lon2 - lon1);
-      const a =
-        Math.sin(dLat / 2) * Math.sin(dLat / 2) +
-        Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) *
-        Math.sin(dLon / 2) * Math.sin(dLon / 2);
-      return 2 * R * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
-    }
-
-    function formatTimeShort(ts) {
-      if (!ts) return "";
-      const d = new Date(ts);
-      return String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0");
-    }
-
-    function isRecentlyActive(ts) {
-      return ts ? (Date.now() - ts) < 120000 : false;
-    }
-
-    async function initFirebase() {
-      try {
-        const { initializeApp } = await import("https://www.gstatic.com/firebasejs/11.1.0/firebase-app.js");
-        const { getAuth, signInAnonymously } = await import("https://www.gstatic.com/firebasejs/11.1.0/firebase-auth.js");
-        const { getFirestore, doc, setDoc, deleteDoc, onSnapshot } = await import("https://www.gstatic.com/firebasejs/11.1.0/firebase-firestore.js");
-
-        const app = initializeApp(FIREBASE_CONFIG);
-        auth = getAuth(app);
-        db = getFirestore(app);
-        await signInAnonymously(auth);
-
-        window._fs = { doc, setDoc, deleteDoc, onSnapshot };
-        fsDeleteDoc = deleteDoc;
-        const pill = document.getElementById("connStatus");
-        pill.textContent = "Livandi Firestore";
-        pill.classList.add("live");
-        document.getElementById("modeLabel").textContent = "Livandi leiting · Kota: " + roomCode;
-        if (isUnlocked) subscribeToRoom(roomCode);
-      } catch (err) {
-        console.error("Firestore feilur:", err);
-        document.getElementById("connStatus").textContent = "Kanna Auth / Rules";
-      }
-    }
-
-    function subscribeToRoom(code) {
-      if (!db || !window._fs || !isUnlocked) return;
-      if (unsubscribeDoc) unsubscribeDoc();
-      const ref = window._fs.doc(db, "searches", code);
-      unsubscribeDoc = window._fs.onSnapshot(ref, (snap) => {
-        if (snap.exists()) {
-          const data = snap.data();
-          if (data.pin) {
-            roomPin = String(data.pin);
-            setStoredPinForRoom(code, roomPin);
-            document.getElementById("roomPinInput").value = roomPin;
-          }
-          if (Array.isArray(data.teams)) {
-            state.teams = data.teams;
-            if (!state.teams.some(t => t.id === selectedTeamId) && state.teams[0]) {
-              selectedTeamId = state.teams[0].id;
-            }
-            renderAll();
-            maybeAutoApproveFromUrl();
-          }
-        }
-      });
-    }
-
-    function maybeAutoApproveFromUrl() {
-      if (didAutoApproveFromUrl || !urlAutoApprove || !urlPhoneParam) return;
-      const norm = normalizePhone(urlPhoneParam);
-      const team = state.teams.find(t => normalizePhone(t.phone) === norm);
-      if (team) {
-        didAutoApproveFromUrl = true;
-        selectedTeamId = team.id;
-        document.getElementById("pendingPhoneSelect").value = team.id;
-        document.getElementById("selfPhoneInput").value = norm;
-        document.getElementById("joinStatusText").innerHTML =
-          '<span style="color:#6ee7b7;font-weight:700;">SMS-leinkja klár til ' + escapeHtml(team.name) + '</span> — trýst á grøna knøttin fyri at deila GPS.';
-      }
-    }
-
-    async function persistState(overwriteDoc = false) {
-      renderAll();
-      if (db && window._fs) {
-        try {
-          const ref = window._fs.doc(db, "searches", roomCode);
-          const payload = { teams: state.teams, pin: roomPin, updatedAt: Date.now() };
-          if (overwriteDoc) {
-            await window._fs.setDoc(ref, payload);
-          } else {
-            await window._fs.setDoc(ref, payload, { merge: true });
-          }
-        } catch (err) {
-          console.error("Kundi ikki goyma í Firestore:", err);
-        }
-      }
-    }
-
-    function clearMapLayers() {
-      layersByTeam.forEach(({ marker, polyline, dots }) => {
-        if (marker) map.removeLayer(marker);
-        if (polyline) map.removeLayer(polyline);
-        if (dots) dots.forEach(d => map.removeLayer(d));
-      });
-      layersByTeam.clear();
-    }
-
-    function renderMap() {
-      clearMapLayers();
-      let totalPoints = 0;
-      let visibleOnMap = 0;
-
-      state.teams.forEach((team) => {
-        const trail = team.trail || [];
-        totalPoints += trail.length;
-        if (!trail.length || team.approved === false) return;
-
-        visibleOnMap += 1;
-        const latLngs = trail.map(p => [p.lat, p.lng]);
-        const latest = trail[trail.length - 1];
-
-        const polyline = (showTrails && latLngs.length >= 2)
-          ? L.polyline(latLngs, { color: team.color, weight: 4, opacity: 0.9 }).addTo(map)
-          : null;
-
-        const dots = showTrails
-          ? trail.slice(0, -1).map(p =>
-              L.circleMarker([p.lat, p.lng], {
-                radius: 4, color: team.color, fillColor: team.color, fillOpacity: 0.75
-              }).addTo(map)
-            )
-          : [];
-
-        const marker = L.circleMarker([latest.lat, latest.lng], {
-          radius: team.id === selectedTeamId ? 10 : 8,
-          color: "#ffffff", weight: 2.5, fillColor: team.color, fillOpacity: 1
-        })
-          .bindPopup(
-            "<strong>" + escapeHtml(team.name) + "</strong><br>" +
-            escapeHtml(team.role) + (team.phone ? " · " + escapeHtml(team.phone) : "") + "<br>" +
-            "Seinast: " + formatTimeShort(latest.t)
-          )
-          .addTo(map);
-
-        if (showNameLabels) {
-          const live = isRecentlyActive(latest.t);
-          const statusColor = live ? "#10b981" : "#94a3b8";
-          const timeStr = latest.t ? " · " + formatTimeShort(latest.t) : "";
-          marker.bindTooltip(
-            '<span class="label-dot" style="background:' + statusColor + '"></span>' +
-            escapeHtml(team.name) + '<span class="label-time">' + timeStr + '</span>',
-            { permanent: true, direction: "right", offset: [10, 0], className: "searcher-label" }
-          );
-        }
-
-        marker.on("click", () => {
-          selectedTeamId = team.id;
-          renderTeamList();
-        });
-
-        layersByTeam.set(team.id, { marker, polyline, dots });
-      });
-
-      document.getElementById("activeOnMapReadout").textContent = String(visibleOnMap);
-      document.getElementById("teamCountReadout").textContent = String(state.teams.length);
-      document.getElementById("pointCountReadout").textContent = String(totalPoints);
-
-      const activeTeam = state.teams.find(t => t.id === selectedTeamId) || state.teams[0];
-      if (activeTeam && activeTeam.trail && activeTeam.trail.length) {
-        const p = activeTeam.trail[activeTeam.trail.length - 1];
-        document.getElementById("gpsReadout").textContent = p.lat.toFixed(4) + "°N, " + Math.abs(p.lng).toFixed(4) + "°W";
-      }
-    }
-
-    function fitAllActiveOnMap() {
-      const bounds = [];
-      state.teams.forEach((team) => {
-        if (team.approved === false || !team.trail || !team.trail.length) return;
-        const latest = team.trail[team.trail.length - 1];
-        bounds.push([latest.lat, latest.lng]);
-      });
-      if (bounds.length === 1) map.setView(bounds[0], 14);
-      else if (bounds.length > 1) map.fitBounds(bounds, { padding: [50, 50], maxZoom: 15 });
-      else alert("Eingin leitari hevur sent GPS-støðu á kortið enn.");
-    }
-
-    function renderPhoneSelector() {
-      const select = document.getElementById("pendingPhoneSelect");
-      const currentVal = select.value;
-      select.innerHTML = '<option value="">-- Vel títt telefonnummar --</option>';
-
-      const withPhone = state.teams.filter(t => t.phone);
-      withPhone.forEach((team) => {
-        const opt = document.createElement("option");
-        opt.value = team.id;
-        opt.textContent = team.phone + " — " + team.name + (team.approved === false ? " (Bíðar)" : " (Virkið)");
-        select.appendChild(opt);
-      });
-
-      if (currentVal && withPhone.some(t => t.id === currentVal)) {
-        select.value = currentVal;
-      } else if (urlPhoneParam) {
-        const normUrl = normalizePhone(urlPhoneParam);
-        const found = withPhone.find(t => normalizePhone(t.phone) === normUrl);
-        if (found) select.value = found.id;
-      }
-    }
-
-    function buildInviteUrl(phone) {
-      const url = new URL(location.href);
-      url.searchParams.set("room", roomCode);
-      url.searchParams.set("code", roomPin);
-      url.searchParams.set("approve", "1");
-      if (phone) url.searchParams.set("phone", phone);
-      return url.toString();
-    }
-
-    function renderTeamList() {
-      const container = document.getElementById("teamList");
-      container.innerHTML = "";
-
-      state.teams.forEach((team) => {
-        const div = document.createElement("div");
-        div.className = "team-item";
-        if (team.id === selectedTeamId) div.style.borderColor = team.color;
-
-        const trail = team.trail || [];
-        const pts = trail.length;
-        const lastPt = trail[pts - 1];
-        const isApproved = team.approved !== false;
-
-        let statusBadge = "";
-        if (!isApproved) {
-          statusBadge = '<span class="badge-pending">Bíðar eftir góðkenning</span>';
-        } else if (lastPt) {
-          const live = isRecentlyActive(lastPt.t);
-          statusBadge = '<span class="badge-approved">' + (live ? 'Á korti nú · ' : 'Á korti · ') + formatTimeShort(lastPt.t) + '</span>';
-        } else {
-          statusBadge = '<span class="badge-approved">Góðkendur · Bíðar eftir GPS</span>';
-        }
-
-        const smsBtnHtml = team.phone
-          ? '<button class="small-btn btn-amber" data-sms="' + team.id + '" title="Send SMS-leinkju">SMS</button>'
-          : '';
-
-        div.innerHTML =
-          '<div class="team-meta">' +
-            '<span class="dot" style="background:' + team.color + '"></span>' +
-            '<div>' +
-              '<div class="team-name">' + escapeHtml(team.name) + '</div>' +
-              '<div class="team-sub">' + escapeHtml(team.role) + (team.phone ? ' · ' + escapeHtml(team.phone) : '') + ' · ' + pts + ' pkt</div>' +
-              statusBadge +
-            '</div>' +
-          '</div>' +
-          '<div class="team-actions">' +
-            smsBtnHtml +
-            '<button class="small-btn" data-select="' + team.id + '">Finn</button>' +
-          '</div>';
-
-        div.querySelector("[data-select]").addEventListener("click", () => {
-          selectedTeamId = team.id;
-          if (team.phone) document.getElementById("pendingPhoneSelect").value = team.id;
-          const last = (team.trail || []).slice(-1)[0];
-          if (last) {
-            map.setView([last.lat, last.lng], 15);
-            const info = layersByTeam.get(team.id);
-            if (info && info.marker) info.marker.openPopup();
-          }
-          renderAll();
-        });
-
-        const smsBtn = div.querySelector("[data-sms]");
-        if (smsBtn) {
-          smsBtn.addEventListener("click", () => {
-            const link = buildInviteUrl(team.phone);
-            const msg = "Fjallaleiting (" + roomCode + ", kota " + roomPin + "): Trýst á leinkjuna og góðkenn GPS: " + link;
-            location.href = "sms:" + encodeURIComponent(team.phone) + "?body=" + encodeURIComponent(msg);
-          });
-        }
-
-        container.appendChild(div);
-      });
-    }
-
-    function renderAll() {
-      renderMap();
-      renderPhoneSelector();
-      renderTeamList();
-    }
-
-    function startLiveGpsForTeam(teamId) {
-      if (!navigator.geolocation) return alert("GPS er ikki tøk á hesi eind.");
-      if (watchId !== null) navigator.geolocation.clearWatch(watchId);
-      document.getElementById("liveGpsBtn").textContent = "Livandi GPS: TIL";
-
-      navigator.geolocation.getCurrentPosition(
-        (pos) => {
-          addPointToTeam(teamId, pos.coords.latitude, pos.coords.longitude);
-          map.setView([pos.coords.latitude, pos.coords.longitude], 14);
-        },
-        () => {},
-        { enableHighAccuracy: true, timeout: 8000 }
-      );
-
-      watchId = navigator.geolocation.watchPosition(
-        (pos) => {
-          const added = addPointToTeam(teamId, pos.coords.latitude, pos.coords.longitude, {
-            isLiveGps: true, accuracy: pos.coords.accuracy
-          });
-          if (added) map.panTo([pos.coords.latitude, pos.coords.longitude]);
-        },
-        () => alert("Fekk ikki livandi GPS-støðu."),
-        { enableHighAccuracy: true, maximumAge: 5000 }
-      );
-    }
-
-    document.getElementById("pendingPhoneSelect").addEventListener("change", (e) => {
-      const team = state.teams.find(t => t.id === e.target.value);
-      if (team && team.phone) document.getElementById("selfPhoneInput").value = team.phone;
-    });
-
-    document.getElementById("approveAndShareBtn").addEventListener("click", () => {
-      const selectedId = document.getElementById("pendingPhoneSelect").value;
-      const typedPhone = normalizePhone(document.getElementById("selfPhoneInput").value);
-
-      let team = state.teams.find(t => t.id === selectedId);
-      if (!team && typedPhone) team = state.teams.find(t => normalizePhone(t.phone) === typedPhone);
-      if (!team && typedPhone) {
-        team = {
-          id: "lid-" + Date.now(), name: typedPhone, phone: typedPhone,
-          role: "Leitari", color: "#10b981", approved: true, approvedAt: Date.now(), trail: []
-        };
-        state.teams.push(team);
-      }
-      if (!team) return alert("Vel títt telefonnummar ella skriva nummarið.");
-
-      team.approved = true;
-      team.approvedAt = Date.now();
-      selectedTeamId = team.id;
-
-      document.getElementById("joinStatusText").innerHTML =
-        '<span style="color:#6ee7b7;font-weight:700;">Góðkent: ' + escapeHtml(team.name) + '</span> — sendir GPS-støðu.';
-
-      persistState(false);
-      startLiveGpsForTeam(team.id);
-    });
-
-    function addPointToTeam(teamId, lat, lng, options = {}) {
-      const team = state.teams.find(t => t.id === teamId) || state.teams[0];
-      if (!team) return false;
-      if (team.approved === false) {
-        if (!options.isLiveGps) alert("Liðið bíðar eftir góðkenning fyrst.");
-        return false;
-      }
-
-      team.trail = team.trail || [];
-      const now = Date.now();
-      const last = team.trail[team.trail.length - 1];
-
-      if (options.isLiveGps) {
-        if (typeof options.accuracy === "number" && options.accuracy > 60) return false;
-        if (last) {
-          const dist = distanceMeters(last.lat, last.lng, lat, lng);
-          const dtSec = Math.max(1, (now - (last.t || now)) / 1000);
-          if (dist < 4) return false;
-          if (dist > 350 && dtSec < 15) return false;
-        }
-      }
-
-      team.trail.push({ lat, lng, t: now });
-      persistState(false);
-      return true;
+      return cleaned;
     }
 
     function escapeHtml(str) {
@@ -1335,151 +514,633 @@
       }[m]));
     }
 
-    document.getElementById("switchMapBtn").addEventListener("click", () => applyBaseLayer(activeLayerIndex + 1));
-    document.getElementById("fitAllBtn").addEventListener("click", fitAllActiveOnMap);
-
-    map.on("click", (e) => {
-      if (selectedTeamId) addPointToTeam(selectedTeamId, e.latlng.lat, e.latlng.lng);
-    });
-
-    document.getElementById("areaSelect").addEventListener("change", (e) => {
-      const [lat, lng, zoom] = e.target.value.split(",").map(Number);
-      map.setView([lat, lng], zoom);
-    });
-
-    document.getElementById("addMemberBtn").addEventListener("click", () => {
-      const nameInput = document.getElementById("newMemberName");
-      const phoneInput = document.getElementById("newMemberPhone");
-      const role = document.getElementById("newMemberRole").value;
-      const color = document.getElementById("newMemberColor").value;
-
-      const phone = normalizePhone(phoneInput.value);
-      const name = nameInput.value.trim() || phone;
-      if (!phone) return alert("Skriva telefonnummar (t.d. 123456).");
-
-      const newTeam = { id: "lid-" + Date.now(), name, phone, role, color, approved: false, trail: [] };
-      state.teams.push(newTeam);
-      selectedTeamId = newTeam.id;
-      nameInput.value = "";
-      phoneInput.value = "";
-      persistState(false);
-    });
-
-    document.getElementById("myPosBtn").addEventListener("click", () => {
-      if (!navigator.geolocation) return alert("GPS er ikki tøk.");
-      navigator.geolocation.getCurrentPosition(
-        (pos) => {
-          if (addPointToTeam(selectedTeamId, pos.coords.latitude, pos.coords.longitude)) {
-            map.setView([pos.coords.latitude, pos.coords.longitude], 14);
-          }
-        },
-        () => alert("Fekk ikki GPS-støðu.")
-      );
-    });
-
-    document.getElementById("liveGpsBtn").addEventListener("click", (btn) => {
-      if (watchId !== null) {
-        navigator.geolocation.clearWatch(watchId);
-        watchId = null;
-        btn.target.textContent = "Livandi GPS: FRÁ";
-        return;
-      }
-      const team = state.teams.find(t => t.id === selectedTeamId) || state.teams[0];
-      if (!team || team.approved === false) return alert("Góðkenn liðið fyrst.");
-      startLiveGpsForTeam(team.id);
-    });
-
-    function stepSimulation() {
-      const team = state.teams.find(t => t.id === selectedTeamId) || state.teams[0];
-      if (!team) return;
-      const last = (team.trail || []).slice(-1)[0] || map.getCenter();
-      addPointToTeam(team.id, last.lat + (Math.random() - 0.35) * 0.0025, last.lng + (Math.random() - 0.5) * 0.0035);
+    function formatTimeShort(ts) {
+      if (!ts) return "";
+      const d = new Date(ts);
+      return String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0");
     }
 
-    document.getElementById("simStepBtn").addEventListener("click", stepSimulation);
-    document.getElementById("simToggleBtn").addEventListener("click", (btn) => {
-      if (simTimer) {
-        clearInterval(simTimer); simTimer = null; btn.target.textContent = "Simulera gongu";
-      } else {
-        simTimer = setInterval(stepSimulation, 1500); btn.target.textContent = "Steðga simulering";
+    function distanceMeters(lat1, lon1, lat2, lon2) {
+      const R = 6371000;
+      const toRad = (deg) => (deg * Math.PI) / 180;
+      const dLat = toRad(lat2 - lat1);
+      const dLon = toRad(lon2 - lon1);
+      const a = Math.sin(dLat / 2) ** 2 + Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) ** 2;
+      return 2 * R * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+    }
+
+    // ==========================
+    // FIREBASE
+    // ==========================
+    let db = null;
+    let auth = null;
+    let fs = null;
+    let unsubscribeDoc = null;
+
+    async function initFirebase() {
+      const { initializeApp } = await import("https://www.gstatic.com/firebasejs/11.1.0/firebase-app.js");
+      const { getAuth, signInAnonymously } = await import("https://www.gstatic.com/firebasejs/11.1.0/firebase-auth.js");
+      const { getFirestore, doc, setDoc, getDoc, deleteDoc, onSnapshot } = await import("https://www.gstatic.com/firebasejs/11.1.0/firebase-firestore.js");
+
+      const app = initializeApp(FIREBASE_CONFIG);
+      auth = getAuth(app);
+      db = getFirestore(app);
+      await signInAnonymously(auth);
+      fs = { doc, setDoc, getDoc, deleteDoc, onSnapshot };
+      return fs;
+    }
+
+    // ==========================
+    // MODE A: TANN, SUM ER VEKK (?mode=sos)
+    // ==========================
+    if (isVictimMode) {
+      document.getElementById("mainApp").style.display = "none";
+      document.getElementById("accessLockOverlay").style.display = "none";
+      document.getElementById("victimMode").style.display = "flex";
+
+      const victimStatus = document.getElementById("victimStatus");
+      const victimBtn = document.getElementById("victimSendBtn");
+      const victimPhone = normalizePhone(urlPhoneParam);
+      const victimName = urlNameParam || victimPhone || "Saknaður";
+      let victimWatchId = null;
+
+      initFirebase().catch(() => {
+        victimStatus.textContent = "Fekk ikki samband við netið. Kanna samband og royn aftur.";
+      });
+
+      async function sendVictimPoint(lat, lng, accuracy) {
+        if (!db || !fs) await initFirebase();
+        const ref = fs.doc(db, "searches", roomCode);
+        const snap = await fs.getDoc(ref);
+        let teams = (snap.exists() && Array.isArray(snap.data().teams)) ? snap.data().teams : [];
+        const existingPin = (snap.exists() && snap.data().pin) ? snap.data().pin : (urlPinParam || DEFAULT_PIN);
+
+        const targetId = victimPhone ? ("sos-" + victimPhone.replace(/[^0-9]/g, "")) : "sos-saknadur";
+        let entry = teams.find(t => t.id === targetId || (victimPhone && normalizePhone(t.phone) === victimPhone));
+
+        if (!entry) {
+          entry = {
+            id: targetId,
+            name: victimName,
+            phone: victimPhone,
+            role: "Saknaður",
+            color: "#ef4444",
+            isSos: true,
+            trail: []
+          };
+          teams.push(entry);
+        }
+
+        entry.trail = entry.trail || [];
+        const last = entry.trail[entry.trail.length - 1];
+        if (last && distanceMeters(last.lat, last.lng, lat, lng) < 3) return;
+
+        entry.trail.push({ lat, lng, t: Date.now(), acc: Math.round(accuracy || 0) });
+        await fs.setDoc(ref, { teams, pin: existingPin, updatedAt: Date.now() }, { merge: true });
       }
-    });
 
-    document.getElementById("toggleTrailsBtn").addEventListener("click", () => { showTrails = !showTrails; renderMap(); });
-    document.getElementById("toggleLabelsBtn").addEventListener("click", () => { showNameLabels = !showNameLabels; renderMap(); });
+      victimBtn.addEventListener("click", () => {
+        if (!navigator.geolocation) {
+          victimStatus.textContent = "Telefonin stuðlar ikki GPS í kaganum.";
+          return;
+        }
+        victimBtn.disabled = true;
+        victimBtn.textContent = "Sendir GPS-støðu...";
+        victimStatus.textContent = "Trýst «Loyv / Allow», um telefonin spyr um staðseting.";
 
-    document.getElementById("clearTrailsBtn").addEventListener("click", async () => {
-      if (!confirm("Strika øll spor og lið í kotuni " + roomCode + "?")) return;
-      if (simTimer) { clearInterval(simTimer); simTimer = null; }
-      state.teams = createDefaultTeams();
-      selectedTeamId = state.teams[0].id;
-      renderAll();
-      if (db && window._fs) {
-        try {
-          const ref = window._fs.doc(db, "searches", roomCode);
-          if (fsDeleteDoc) await fsDeleteDoc(ref);
-          await window._fs.setDoc(ref, { teams: state.teams, pin: roomPin, updatedAt: Date.now() });
-        } catch (err) { console.error(err); }
+        navigator.geolocation.getCurrentPosition(
+          async (pos) => {
+            try {
+              await sendVictimPoint(pos.coords.latitude, pos.coords.longitude, pos.coords.accuracy);
+              victimBtn.textContent = "GPS sent! (Sender livandi...)";
+              victimStatus.innerHTML =
+                '<span style="color:#6ee7b7;font-weight:700;">Tín støða er móttikin!</span><br>' +
+                'Støða: ' + pos.coords.latitude.toFixed(5) + '°N, ' + Math.abs(pos.coords.longitude).toFixed(5) + '°W<br>' +
+                'Lat hendan skíggjan vera opnan, so fylgja vit tær.';
+
+              if (victimWatchId !== null) navigator.geolocation.clearWatch(victimWatchId);
+              victimWatchId = navigator.geolocation.watchPosition(
+                (p) => { sendVictimPoint(p.coords.latitude, p.coords.longitude, p.coords.accuracy); },
+                () => {},
+                { enableHighAccuracy: true, maximumAge: 5000 }
+              );
+            } catch {
+              victimBtn.disabled = false;
+              victimBtn.textContent = "Royn aftur";
+              victimStatus.textContent = "Kundi ikki senda støðuna. Kanna internetsambandið.";
+            }
+          },
+          () => {
+            victimBtn.disabled = false;
+            victimBtn.textContent = "Send mína GPS-støðu";
+            victimStatus.textContent = "Loyv staðseting (Location) í stillingum á telefonini og trýst aftur.";
+          },
+          { enableHighAccuracy: true, timeout: 12000 }
+        );
+      });
+    } else {
+      // ==========================
+      // MODE B: LEITARLIÐ & LEIÐARI
+      // ==========================
+      function getStoredPin(code) {
+        try { return localStorage.getItem(PIN_STORAGE_PREFIX + code) || DEFAULT_PIN; } catch { return DEFAULT_PIN; }
       }
-    });
+      function setStoredPin(code, pin) {
+        try { localStorage.setItem(PIN_STORAGE_PREFIX + code, String(pin || DEFAULT_PIN).trim()); } catch {}
+      }
 
-    document.getElementById("exportGpxBtn").addEventListener("click", () => {
-      const NL = String.fromCharCode(10);
-      const trkSegs = state.teams.map((t) => {
-        const pts = (t.trail || []).map(p => '      <trkpt lat="' + p.lat + '" lon="' + p.lng + '"><time>' + new Date(p.t || Date.now()).toISOString() + '</time></trkpt>').join(NL);
-        return '  <trk>' + NL + '    <name>' + escapeHtml(t.name) + '</name>' + NL + '    <trkseg>' + NL + pts + NL + '    </trkseg>' + NL + '  </trk>';
-      }).join(NL);
-      const gpx = '<?xml version="1.0" encoding="UTF-8"?>' + NL + '<gpx version="1.1" creator="Fjallaleiting">' + NL + trkSegs + NL + '</gpx>';
-      const blob = new Blob([gpx], { type: "application/gpx+xml" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = "fjallaleiting-" + roomCode.toLowerCase() + ".gpx";
-      a.click();
-      URL.revokeObjectURL(url);
-    });
+      let roomPin = urlPinParam || getStoredPin(roomCode);
+      let isUnlocked = false;
+      let state = { teams: [] };
+      let selectedTeamId = "";
+      let showTrails = true;
+      let showNameLabels = true;
+      let watchId = null;
 
-    document.getElementById("joinRoomBtn").addEventListener("click", () => {
-      const code = document.getElementById("roomCodeInput").value.trim().toUpperCase();
-      const pin = document.getElementById("roomPinInput").value.trim() || DEFAULT_PIN;
-      if (!code) return;
-      roomCode = code;
-      roomPin = pin;
-      setStoredPinForRoom(roomCode, roomPin);
-      document.getElementById("modeLabel").textContent = "Livandi leiting · Kota: " + roomCode;
-      subscribeToRoom(roomCode);
-      persistState(false);
-    });
-
-    document.getElementById("newRoomBtn").addEventListener("click", () => {
-      roomCode = "FJALL-" + Math.floor(100 + Math.random() * 900);
-      roomPin = String(Math.floor(1000 + Math.random() * 9000));
-      setStoredPinForRoom(roomCode, roomPin);
       document.getElementById("roomCodeInput").value = roomCode;
       document.getElementById("roomPinInput").value = roomPin;
-      document.getElementById("modeLabel").textContent = "Livandi leiting · Kota: " + roomCode;
-      subscribeToRoom(roomCode);
-      persistState(true);
-      alert("Nýggj kota: " + roomCode + " · PIN-kota: " + roomPin);
-    });
+      document.getElementById("lockRoomInput").value = roomCode;
 
-    document.getElementById("copyLinkBtn").addEventListener("click", async () => {
-      const url = buildInviteUrl("");
-      try {
-        await navigator.clipboard.writeText(url);
-        alert("Leinkja (við kotu) avritað!");
-      } catch {
-        prompt("Avrita leinkjuna her:", url);
+      const map = L.map("map").setView([62.0448, -7.1935], 12);
+      const esriImagery = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", { attribution: "Esri", maxZoom: 18 });
+      const osmStandard = L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { attribution: "OpenStreetMap", maxZoom: 19 });
+      const topoMap = L.tileLayer("https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png", { attribution: "OpenTopoMap", maxZoom: 17 });
+      const baseLayers = [
+        { name: "Myndakort", layer: esriImagery },
+        { name: "OpenStreetMap", layer: osmStandard },
+        { name: "Fjallakort", layer: topoMap }
+      ];
+      let activeLayerIndex = 0;
+      baseLayers[0].layer.addTo(map);
+      const layersByTeam = new Map();
+
+      function applyBaseLayer(idx) {
+        activeLayerIndex = ((idx % baseLayers.length) + baseLayers.length) % baseLayers.length;
+        baseLayers.forEach((b, i) => {
+          if (i === activeLayerIndex) { if (!map.hasLayer(b.layer)) b.layer.addTo(map); }
+          else if (map.hasLayer(b.layer)) map.removeLayer(b.layer);
+        });
+        document.getElementById("mapLayerLabel").textContent = baseLayers[activeLayerIndex].name;
       }
-    });
 
-    renderRosterUI();
-    renderAll();
-    initFirebase();
+      // Goymdir listar
+      function loadRosters() {
+        try {
+          const raw = localStorage.getItem(ROSTER_STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed) && parsed.length) return parsed;
+          }
+        } catch {}
+        return JSON.parse(JSON.stringify(DEFAULT_ROSTERS));
+      }
+      let rosters = loadRosters();
+      let activeRosterId = rosters[0] ? rosters[0].id : "";
 
-    // Um leinkjan hevur kotuna við (&code=...), lati appin upp av sær sjálvari
-    if (urlPinParam) {
-      unlockApp(roomCode, urlPinParam);
+      function saveRosters() {
+        try { localStorage.setItem(ROSTER_STORAGE_KEY, JSON.stringify(rosters)); } catch {}
+      }
+      function getActiveRoster() {
+        return rosters.find(r => r.id === activeRosterId) || rosters[0] || null;
+      }
+
+      function renderRosterUI() {
+        const sel = document.getElementById("savedRosterSelect");
+        const titleInput = document.getElementById("rosterTitleInput");
+        const preview = document.getElementById("rosterMembersPreview");
+        sel.innerHTML = "";
+        rosters.forEach((r) => {
+          const opt = document.createElement("option");
+          opt.value = r.id;
+          opt.textContent = r.name + " (" + (r.members || []).length + ")";
+          sel.appendChild(opt);
+        });
+        const cur = getActiveRoster();
+        if (!cur) { preview.innerHTML = '<span class="helper-text">Eingin listi.</span>'; return; }
+        activeRosterId = cur.id;
+        sel.value = cur.id;
+        if (document.activeElement !== titleInput) titleInput.value = cur.name;
+
+        const members = cur.members || [];
+        if (!members.length) { preview.innerHTML = '<span class="helper-text">Legg fólk inn omanfyri.</span>'; return; }
+        preview.innerHTML = "";
+        members.forEach((m, idx) => {
+          const row = document.createElement("div");
+          row.className = "roster-row";
+          row.innerHTML =
+            '<div><strong>' + escapeHtml(m.name) + '</strong> · <span style="color:var(--muted);">' +
+            escapeHtml(m.role || "Leitari") + (m.phone ? " · " + escapeHtml(m.phone) : "") + '</span></div>' +
+            '<button class="small-btn btn-red" data-rm="' + idx + '">×</button>';
+          row.querySelector("[data-rm]").addEventListener("click", () => {
+            cur.members.splice(idx, 1); saveRosters(); renderRosterUI();
+          });
+          preview.appendChild(row);
+        });
+      }
+
+      function unlockApp(codeInput, pinInput) {
+        const code = (codeInput || roomCode).trim().toUpperCase();
+        const pin = (pinInput || "").trim();
+        const expected = getStoredPin(code);
+        if (!pin || pin !== expected) {
+          document.getElementById("lockError").textContent = "Skeiv PIN-kota (standard er " + expected + ").";
+          return false;
+        }
+        roomCode = code;
+        roomPin = pin;
+        setStoredPin(roomCode, roomPin);
+        document.getElementById("roomCodeInput").value = roomCode;
+        document.getElementById("roomPinInput").value = roomPin;
+        document.getElementById("accessLockOverlay").style.display = "none";
+        isUnlocked = true;
+        setTimeout(() => map.invalidateSize(), 120);
+        subscribeToRoom(roomCode);
+        return true;
+      }
+
+      function subscribeToRoom(code) {
+        if (!db || !fs || !isUnlocked) return;
+        if (unsubscribeDoc) unsubscribeDoc();
+        const ref = fs.doc(db, "searches", code);
+        unsubscribeDoc = fs.onSnapshot(ref, (snap) => {
+          if (snap.exists()) {
+            const data = snap.data();
+            if (data.pin) {
+              roomPin = String(data.pin);
+              setStoredPin(code, roomPin);
+              document.getElementById("roomPinInput").value = roomPin;
+            }
+            if (Array.isArray(data.teams)) {
+              state.teams = data.teams;
+              if (!selectedTeamId && state.teams[0]) selectedTeamId = state.teams[0].id;
+              renderAll();
+            }
+          } else {
+            state.teams = [];
+            renderAll();
+          }
+        });
+      }
+
+      async function persistState(overwrite = false) {
+        renderAll();
+        if (!db || !fs) return;
+        const ref = fs.doc(db, "searches", roomCode);
+        const payload = { teams: state.teams, pin: roomPin, updatedAt: Date.now() };
+        if (overwrite) await fs.setDoc(ref, payload);
+        else await fs.setDoc(ref, payload, { merge: true });
+      }
+
+      function renderMap() {
+        layersByTeam.forEach(({ marker, polyline, dots }) => {
+          if (marker) map.removeLayer(marker);
+          if (polyline) map.removeLayer(polyline);
+          if (dots) dots.forEach(d => map.removeLayer(d));
+        });
+        layersByTeam.clear();
+
+        let totalPoints = 0;
+        let visible = 0;
+
+        state.teams.forEach((team) => {
+          const trail = team.trail || [];
+          totalPoints += trail.length;
+          if (!trail.length) return;
+          visible += 1;
+
+          const latLngs = trail.map(p => [p.lat, p.lng]);
+          const latest = trail[trail.length - 1];
+          const color = team.isSos ? "#ef4444" : (team.color || "#38bdf8");
+
+          const polyline = (showTrails && latLngs.length >= 2)
+            ? L.polyline(latLngs, { color, weight: 4, opacity: 0.9 }).addTo(map)
+            : null;
+
+          const dots = showTrails
+            ? trail.slice(0, -1).map(p =>
+                L.circleMarker([p.lat, p.lng], { radius: 4, color, fillColor: color, fillOpacity: 0.75 }).addTo(map)
+              )
+            : [];
+
+          const marker = L.circleMarker([latest.lat, latest.lng], {
+            radius: team.isSos ? 11 : (team.id === selectedTeamId ? 10 : 8),
+            color: "#ffffff", weight: 2.5, fillColor: color, fillOpacity: 1
+          })
+            .bindPopup("<strong>" + escapeHtml(team.name) + "</strong><br>" + escapeHtml(team.role || "Leitari") + "<br>Kl. " + formatTimeShort(latest.t))
+            .addTo(map);
+
+          if (showNameLabels) {
+            const dotColor = team.isSos ? "#ef4444" : "#10b981";
+            marker.bindTooltip(
+              '<span class="label-dot" style="background:' + dotColor + '"></span>' +
+              escapeHtml(team.name) + '<span class="label-time"> · ' + formatTimeShort(latest.t) + '</span>',
+              { permanent: true, direction: "right", offset: [10, 0], className: "searcher-label" }
+            );
+          }
+
+          layersByTeam.set(team.id, { marker, polyline, dots });
+        });
+
+        document.getElementById("activeOnMapReadout").textContent = String(visible);
+        document.getElementById("teamCountReadout").textContent = String(state.teams.length);
+        document.getElementById("pointCountReadout").textContent = String(totalPoints);
+      }
+
+      function renderSelectorsAndList() {
+        const sel = document.getElementById("mySearcherSelect");
+        const prev = sel.value || selectedTeamId;
+        sel.innerHTML = '<option value="">-- Vel títt navn --</option>';
+        state.teams.filter(t => !t.isSos).forEach((t) => {
+          const opt = document.createElement("option");
+          opt.value = t.id;
+          opt.textContent = t.name + " (" + (t.role || "Leitari") + ")";
+          sel.appendChild(opt);
+        });
+        if (prev && state.teams.some(t => t.id === prev)) sel.value = prev;
+
+        const list = document.getElementById("teamList");
+        list.innerHTML = "";
+        if (!state.teams.length) {
+          list.innerHTML = '<span class="helper-text">Eingin er settur inn enn. Vel ein lista omanfyri og trýst «Set allan listan inn í leitingina».</span>';
+          return;
+        }
+
+        state.teams.forEach((team) => {
+          const trail = team.trail || [];
+          const last = trail[trail.length - 1];
+          const div = document.createElement("div");
+          div.className = "team-item";
+          if (team.id === selectedTeamId) div.style.borderColor = team.isSos ? "#ef4444" : (team.color || "#38bdf8");
+
+          const badge = team.isSos
+            ? '<span class="badge-sos">SAKNAÐUR · ' + (last ? formatTimeShort(last.t) : 'Bíðar eftir GPS') + '</span>'
+            : (last
+                ? '<span class="badge-live">Á korti · ' + formatTimeShort(last.t) + '</span>'
+                : '<span class="helper-text">Bíðar eftir GPS</span>');
+
+          div.innerHTML =
+            '<div class="team-meta">' +
+              '<span class="dot" style="background:' + (team.isSos ? "#ef4444" : (team.color || "#38bdf8")) + '"></span>' +
+              '<div>' +
+                '<div class="team-name">' + escapeHtml(team.name) + '</div>' +
+                '<div class="team-sub">' + escapeHtml(team.role || "Leitari") + (team.phone ? " · " + escapeHtml(team.phone) : "") + " · " + trail.length + ' pkt</div>' +
+                badge +
+              '</div>' +
+            '</div>' +
+            '<div class="team-actions">' +
+              '<button class="small-btn" data-find="' + team.id + '">Finn</button>' +
+            '</div>';
+
+          div.querySelector("[data-find]").addEventListener("click", () => {
+            selectedTeamId = team.id;
+            if (last) {
+              map.setView([last.lat, last.lng], 15);
+              const l = layersByTeam.get(team.id);
+              if (l && l.marker) l.marker.openPopup();
+            }
+            renderAll();
+          });
+          list.appendChild(div);
+        });
+      }
+
+      function renderAll() {
+        renderMap();
+        renderSelectorsAndList();
+      }
+
+      function addPointToTeam(teamId, lat, lng, isLive = false) {
+        const team = state.teams.find(t => t.id === teamId);
+        if (!team) return false;
+        team.trail = team.trail || [];
+        const last = team.trail[team.trail.length - 1];
+        if (isLive && last && distanceMeters(last.lat, last.lng, lat, lng) < 4) return false;
+        team.trail.push({ lat, lng, t: Date.now() });
+        document.getElementById("gpsReadout").textContent = lat.toFixed(4) + "°N, " + Math.abs(lng).toFixed(4) + "°W";
+        persistState(false);
+        return true;
+      }
+
+      function startLiveTracking(teamId) {
+        if (!navigator.geolocation) return alert("GPS er ikki tøk á hesi eind.");
+        if (!teamId) return alert("Vel títt navn á listanum fyrst.");
+        if (watchId !== null) navigator.geolocation.clearWatch(watchId);
+
+        selectedTeamId = teamId;
+        const team = state.teams.find(t => t.id === teamId);
+        document.getElementById("liveGpsBtn").textContent = "Livandi sporing: TIL";
+        document.getElementById("myTrackStatus").innerHTML =
+          '<span style="color:#6ee7b7;font-weight:700;">Sporar: ' + escapeHtml(team ? team.name : "") + '</span>';
+
+        navigator.geolocation.getCurrentPosition(
+          (pos) => {
+            addPointToTeam(teamId, pos.coords.latitude, pos.coords.longitude, false);
+            map.setView([pos.coords.latitude, pos.coords.longitude], 15);
+          },
+          () => alert("Fekk ikki GPS-støðu. Loyv staðseting í kaganum."),
+          { enableHighAccuracy: true, timeout: 10000 }
+        );
+
+        watchId = navigator.geolocation.watchPosition(
+          (pos) => {
+            const added = addPointToTeam(teamId, pos.coords.latitude, pos.coords.longitude, true);
+            if (added) map.panTo([pos.coords.latitude, pos.coords.longitude]);
+          },
+          () => {},
+          { enableHighAccuracy: true, maximumAge: 5000 }
+        );
+      }
+
+      function buildSosUrl(name, phone) {
+        const u = new URL(location.href);
+        u.search = "";
+        u.searchParams.set("mode", "sos");
+        u.searchParams.set("room", roomCode);
+        u.searchParams.set("code", roomPin);
+        if (name) u.searchParams.set("name", name);
+        if (phone) u.searchParams.set("phone", normalizePhone(phone));
+        return u.toString();
+      }
+
+      // Event listeners
+      document.getElementById("unlockBtn").addEventListener("click", () => unlockApp(document.getElementById("lockRoomInput").value, document.getElementById("lockCodeInput").value));
+      document.getElementById("lockNowBtn").addEventListener("click", () => {
+        isUnlocked = false;
+        document.getElementById("lockCodeInput").value = "";
+        document.getElementById("accessLockOverlay").style.display = "flex";
+      });
+
+      document.getElementById("sendSosSmsBtn").addEventListener("click", () => {
+        const phone = normalizePhone(document.getElementById("sosPhoneInput").value);
+        const name = document.getElementById("sosNameInput").value.trim() || "Saknaður";
+        if (!phone) return alert("Skriva telefonnummarið hjá tí, sum er vekk.");
+        const link = buildSosUrl(name, phone);
+        const msg = "Trýst á hesa leinkjuna og trýst á grøna knøttin fyri at senda tína GPS-støðu til Vága Bjargingarfelag: " + link;
+        location.href = "sms:" + encodeURIComponent(phone) + "?body=" + encodeURIComponent(msg);
+      });
+
+      document.getElementById("copySosLinkBtn").addEventListener("click", async () => {
+        const phone = normalizePhone(document.getElementById("sosPhoneInput").value);
+        const name = document.getElementById("sosNameInput").value.trim() || "Saknaður";
+        const link = buildSosUrl(name, phone);
+        try { await navigator.clipboard.writeText(link); alert("GPS-leinkja avritað!"); }
+        catch { prompt("Avrita leinkjuna:", link); }
+      });
+
+      document.getElementById("startMyTrackBtn").addEventListener("click", () => {
+        const id = document.getElementById("mySearcherSelect").value;
+        startLiveTracking(id);
+      });
+
+      document.getElementById("liveGpsBtn").addEventListener("click", (e) => {
+        if (watchId !== null) {
+          navigator.geolocation.clearWatch(watchId);
+          watchId = null;
+          e.target.textContent = "Livandi sporing: FRÁ";
+          document.getElementById("myTrackStatus").textContent = "Sporing steðgað.";
+          return;
+        }
+        startLiveTracking(document.getElementById("mySearcherSelect").value || selectedTeamId);
+      });
+
+      document.getElementById("myPosBtn").addEventListener("click", () => {
+        const id = document.getElementById("mySearcherSelect").value || selectedTeamId;
+        if (!id) return alert("Vel títt navn fyrst.");
+        navigator.geolocation.getCurrentPosition(
+          (pos) => {
+            addPointToTeam(id, pos.coords.latitude, pos.coords.longitude, false);
+            map.setView([pos.coords.latitude, pos.coords.longitude], 15);
+          },
+          () => alert("Fekk ikki GPS-støðu.")
+        );
+      });
+
+      document.getElementById("savedRosterSelect").addEventListener("change", (e) => { activeRosterId = e.target.value; renderRosterUI(); });
+      document.getElementById("rosterTitleInput").addEventListener("input", (e) => {
+        const cur = getActiveRoster();
+        if (!cur) return;
+        cur.name = e.target.value;
+        saveRosters();
+      });
+      document.getElementById("newRosterBtn").addEventListener("click", () => {
+        const name = prompt("Navn á nýggja listanum:");
+        if (!name) return;
+        const n = { id: "listi-" + Date.now(), name: name.trim(), members: [] };
+        rosters.push(n);
+        activeRosterId = n.id;
+        saveRosters();
+        renderRosterUI();
+      });
+      document.getElementById("deleteRosterBtn").addEventListener("click", () => {
+        const cur = getActiveRoster();
+        if (!cur || !confirm('Strika "' + cur.name + '"?')) return;
+        rosters = rosters.filter(r => r.id !== cur.id);
+        if (!rosters.length) rosters = JSON.parse(JSON.stringify(DEFAULT_ROSTERS));
+        activeRosterId = rosters[0].id;
+        saveRosters();
+        renderRosterUI();
+      });
+      document.getElementById("addToRosterBtn").addEventListener("click", () => {
+        const cur = getActiveRoster();
+        if (!cur) return;
+        const nameEl = document.getElementById("rosterPersonName");
+        const phoneEl = document.getElementById("rosterPersonPhone");
+        const roleEl = document.getElementById("rosterPersonRole");
+        const name = nameEl.value.trim();
+        if (!name) return alert("Skriva navn.");
+        cur.members = cur.members || [];
+        cur.members.push({ name, phone: normalizePhone(phoneEl.value), role: roleEl.value });
+        nameEl.value = "";
+        phoneEl.value = "";
+        saveRosters();
+        renderRosterUI();
+      });
+      document.getElementById("loadRosterIntoRoomBtn").addEventListener("click", () => {
+        const cur = getActiveRoster();
+        if (!cur || !cur.members.length) return alert("Listin er tómur.");
+        let added = 0;
+        cur.members.forEach((m, idx) => {
+          const exists = state.teams.some(t => t.name.toLowerCase() === m.name.toLowerCase());
+          if (exists) return;
+          state.teams.push({
+            id: "lid-" + Date.now() + "-" + idx,
+            name: m.name,
+            phone: normalizePhone(m.phone),
+            role: m.role || "Leitari",
+            color: COLOR_PALETTE[(state.teams.length + idx) % COLOR_PALETTE.length],
+            trail: []
+          });
+          added += 1;
+        });
+        if (added > 0) {
+          persistState(false);
+          alert(added + " fólk sett inn í leitingina " + roomCode + ".");
+        } else {
+          alert("Øll á listanum eru longu í leitingini.");
+        }
+      });
+
+      document.getElementById("switchMapBtn").addEventListener("click", () => applyBaseLayer(activeLayerIndex + 1));
+      document.getElementById("toggleTrailsBtn").addEventListener("click", () => { showTrails = !showTrails; renderMap(); });
+      document.getElementById("toggleLabelsBtn").addEventListener("click", () => { showNameLabels = !showNameLabels; renderMap(); });
+      document.getElementById("areaSelect").addEventListener("change", (e) => {
+        const [lat, lng, z] = e.target.value.split(",").map(Number);
+        map.setView([lat, lng], z);
+      });
+      document.getElementById("fitAllBtn").addEventListener("click", () => {
+        const pts = state.teams.filter(t => t.trail && t.trail.length).map(t => [t.trail.slice(-1)[0].lat, t.trail.slice(-1)[0].lng]);
+        if (pts.length === 1) map.setView(pts[0], 14);
+        else if (pts.length > 1) map.fitBounds(pts, { padding: [50, 50], maxZoom: 15 });
+        else alert("Eingin GPS-støða er á kortinum enn.");
+      });
+      document.getElementById("clearTrailsBtn").addEventListener("click", async () => {
+        if (!confirm("Strika øll spor í kotuni " + roomCode + "?")) return;
+        state.teams.forEach(t => { t.trail = []; });
+        await persistState(true);
+      });
+      document.getElementById("exportGpxBtn").addEventListener("click", () => {
+        const NL = String.fromCharCode(10);
+        const segs = state.teams.map(t => {
+          const pts = (t.trail || []).map(p => '      <trkpt lat="' + p.lat + '" lon="' + p.lng + '"><time>' + new Date(p.t || Date.now()).toISOString() + '</time></trkpt>').join(NL);
+          return '  <trk>' + NL + '    <name>' + escapeHtml(t.name) + '</name>' + NL + '    <trkseg>' + NL + pts + NL + '    </trkseg>' + NL + '  </trk>';
+        }).join(NL);
+        const gpx = '<?xml version="1.0" encoding="UTF-8"?>' + NL + '<gpx version="1.1" creator="Fjallaleiting">' + NL + segs + NL + '</gpx>';
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(new Blob([gpx], { type: "application/gpx+xml" }));
+        a.download = "fjallaleiting-" + roomCode.toLowerCase() + ".gpx";
+        a.click();
+      });
+      document.getElementById("joinRoomBtn").addEventListener("click", () => {
+        const code = document.getElementById("roomCodeInput").value.trim().toUpperCase();
+        const pin = document.getElementById("roomPinInput").value.trim() || DEFAULT_PIN;
+        if (!code) return;
+        roomCode = code; roomPin = pin; setStoredPin(code, pin);
+        document.getElementById("modeLabel").textContent = "Livandi leiting · Kota: " + roomCode;
+        subscribeToRoom(roomCode);
+      });
+      document.getElementById("newRoomBtn").addEventListener("click", () => {
+        roomCode = "FJALL-" + Math.floor(100 + Math.random() * 900);
+        roomPin = String(Math.floor(1000 + Math.random() * 9000));
+        setStoredPin(roomCode, roomPin);
+        document.getElementById("roomCodeInput").value = roomCode;
+        document.getElementById("roomPinInput").value = roomPin;
+        document.getElementById("modeLabel").textContent = "Livandi leiting · Kota: " + roomCode;
+        subscribeToRoom(roomCode);
+        persistState(true);
+        alert("Nýggj kota: " + roomCode + " · PIN: " + roomPin);
+      });
+
+      renderRosterUI();
+      renderAll();
+      initFirebase().then(() => {
+        const pill = document.getElementById("connStatus");
+        pill.textContent = "Livandi Firestore";
+        pill.classList.add("live");
+        document.getElementById("modeLabel").textContent = "Livandi leiting · Kota: " + roomCode;
+        if (urlPinParam) unlockApp(roomCode, urlPinParam);
+      }).catch(() => {
+        document.getElementById("connStatus").textContent = "Kanna Auth / Rules";
+      });
     }
   </script>
 </body>
